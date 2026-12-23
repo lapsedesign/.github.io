@@ -206,6 +206,34 @@ h1 .lat { font-family: var(--font-sign); font-weight: 600; color: var(--ice); le
 .credits { columns: 2; column-gap: 28px; font-size: 12px; }
 @media (max-width: 620px) { .credits { columns: 1; } }
 
+/* Lift ticket table: a real table on wide screens, one stacked card per resort on phones */
+.tix { margin-top: 16px; }
+.tix-t { width: 100%; border-collapse: collapse; font-size: 14px; line-height: 1.5; }
+.tix-t th, .tix-t td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.tix-t thead th { font-size: 13px; font-weight: 500; color: var(--muted); background: var(--snow); white-space: nowrap; }
+.tix-t tbody th { font-weight: 600; white-space: nowrap; }
+.tix-t small { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); }
+.tix-t b { font-family: var(--font-sign); font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; color: var(--ink); }
+.tix-t .l { display: none; }
+.tix-t td.buy { background: var(--ice-soft); white-space: nowrap; }
+.tix-t td.buy b { color: var(--ice); }
+.tix-t tfoot td { border-bottom: 0; font-weight: 700; background: var(--ice-soft); }
+.tix-t tfoot td.buy b { font-size: 21px; }
+.tix-notes { margin: 14px 0 0; padding-left: 1.2em; font-size: 13.5px; color: var(--muted); display: grid; gap: 5px; }
+@media (max-width: 680px) {
+  .tix-t thead { display: none; }
+  .tix-t, .tix-t tbody, .tix-t tfoot, .tix-t tr, .tix-t th, .tix-t td { display: block; }
+  .tix-t tr { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .tix-t tbody tr:first-child { padding-top: 2px; }
+  .tix-t th, .tix-t td { border: 0; padding: 3px 0; }
+  .tix-t tbody th { font-size: 16px; display: flex; align-items: baseline; gap: 8px; margin-bottom: 2px; }
+  .tix-t td { display: grid; grid-template-columns: 6.2em minmax(0, 1fr); gap: 8px; }
+  .tix-t .l { display: block; color: var(--muted); font-size: 12.5px; padding-top: 2px; }
+  .tix-t td.buy { margin-top: 6px; padding: 7px 10px; border-radius: 8px; white-space: normal; }
+  .tix-t tfoot tr { border-bottom: 0; padding-bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; background: var(--ice-soft); border-radius: 8px; padding: 10px 12px; margin-top: 10px; }
+  .tix-t tfoot td { display: block; background: none; padding: 0; margin: 0; }
+}
+
 /* Sections */
 .section { padding-block: 40px; scroll-margin-top: calc(56px + env(safe-area-inset-top, 0px)); }
 .section-head { display: grid; gap: 6px; margin-bottom: 22px; }
@@ -491,7 +519,7 @@ footer a { word-break: break-word; }
       <div><dt>建議日期</dt><dd class="num">2/15–2/22<small>2027</small></dd></div>
       <div><dt>滑雪</dt><dd>5<small>天 · 5 座雪場</small></dd></div>
       <div><dt>住宿</dt><dd>3+4<small>晚 湯澤／白馬</small></dd></div>
-      <div><dt>每人預估</dt><dd class="num">¥132,800<small>不含住宿機票</small></dd></div>
+      <div><dt>每人預估</dt><dd class="num">¥131,300<small>不含住宿機票</small></dd></div>
     </dl>
     <p class="hero-cap">照片：<span id="hero-cap">白馬山谷全景 · 2021 年 2 月</span></p>
   </header>
@@ -641,7 +669,7 @@ footer a { word-break: break-word; }
           <ol class="sched">
             <li><time>08:30</time><p>整理行李、裝車，雪具留在車上方便出發。</p></li>
             <li><time>10:00</time><p><strong>民宿退房</strong>，開到石打丸山（同在南魚沼市，車程請用導航確認）。</p></li>
-            <li><time>10:30</time><p>石打丸山滑半天。雪道多、視野開闊，和 GALA 湯澤、湯澤高原相連。</p></li>
+            <li><time>10:30</time><p>石打丸山滑半天，買 4 小時券 ¥6,500。雪道多、視野開闊，和 GALA 湯澤、湯澤高原相連。</p></li>
             <li><time>13:00</time><p>出發：關越道 → 長岡 JCT → 北陸道 → 糸魚川 IC → 國道 148 號南下白馬，約 3–3.5 小時。</p></li>
             <li><time>16:30</time><p>天黑前抵達白馬，入住みそら野的飯店，住 2 晚。<strong>入住時間 15:00 到 22:00</strong>，遇大雪繞路會晚到的話，先打電話。</p></li>
             <li><time>18:30</time><p>晚餐到 Echoland 的<strong>白馬食堂</strong>吃定食，最後點餐 20:30，不收訂位。</p></li>
@@ -732,12 +760,33 @@ footer a { word-break: break-word; }
     <div class="section-head">
       <p class="kicker">SKI RESORTS</p>
       <h2>5 座雪場介紹</h2>
-      <p class="sub">數字取自雪場與觀光協會公開資料，不同來源略有差異。票價為成人 1 日券窗口價，2026-27 季未公布的先用 2025-26 季價格。左右滑動換雪場，點照片可放大。</p>
+      <p class="sub">數字取自雪場與觀光協會公開資料，不同來源略有差異。票價是 2026-27 季成人價，2026 年 12 月查自各雪場官網。左右滑動換雪場，點照片可放大。</p>
     </div>
     <div class="panel chart-panel">
       <div class="chart-title"><h3>雪場標高與落差</h3><span>長條＝山腳到山頂（m），點長條看細節</span></div>
       <svg id="elev" viewBox="0 0 640 300" role="img" aria-label="5 座雪場的山腳與山頂標高"></svg>
       <div class="tip" id="tip" hidden></div>
+    </div>
+
+    <div class="panel chart-panel tix" id="tickets">
+      <div class="chart-title"><h3>纜車票價一覽</h3><span>成人價，日圓，2026-27 季</span></div>
+      <table class="tix-t">
+        <thead><tr><th scope="col">雪場</th><th scope="col">1 日券</th><th scope="col">半日、時數券</th><th scope="col">夜滑</th><th scope="col">我們買</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">岩原<small>D2 · 2/16 二</small></th><td><span class="l">1 日券</span><span><b>¥5,500</b><small>8:00–17:00</small></span></td><td><span class="l">半日、時數券</span><span><small>本季價格沒查到</small></span></td><td><span class="l">夜滑</span><span>有，到 3/27<small>夜滑券上季 ¥1,500</small></span></td><td class="buy"><span class="l">我們買</span><span>1 日券 <b>¥5,500</b></span></td></tr>
+          <tr><th scope="row">神樂<small>D3 · 2/17 三</small></th><td><span class="l">1 日券</span><span><b>¥8,500</b><small>上季 ¥7,500</small></span></td><td><span class="l">半日、時數券</span><span>午前 <b>¥6,800</b><small>8:00–13:00</small>午後 <b>¥6,200</b><small>11:45–16:30</small></span></td><td><span class="l">夜滑</span><span>無</span></td><td class="buy"><span class="l">我們買</span><span>1 日券 <b>¥8,500</b></span></td></tr>
+          <tr><th scope="row">石打丸山<small>D4 · 2/18 四</small></th><td><span class="l">1 日券</span><span><b>¥8,500</b><small>線上 ¥7,900，過閘起算 8.5 小時</small></span></td><td><span class="l">半日、時數券</span><span>4 小時券 <b>¥6,500</b></span></td><td><span class="l">夜滑</span><span>每天 16:00–20:00<small>夜滑券 ¥3,800，線上 ¥3,600</small></span></td><td class="buy"><span class="l">我們買</span><span>4 小時券 <b>¥6,500</b></span></td></tr>
+          <tr><th scope="row">Hakuba 47<small>D5 · 2/19 五</small></th><td><span class="l">1 日券</span><span><b>¥10,000</b><small>含押金 ¥500。線上新購 ¥9,500，線上加值 ¥8,200</small></span></td><td><span class="l">半日、時數券</span><span>半日 <b>¥8,500</b><small>上午到 13:00，下午 12:00 起</small></span></td><td><span class="l">夜滑</span><span>五竜側有<small>時間和票價看官網</small></span></td><td class="buy"><span class="l">我們買</span><span>1 日券 <b>¥9,500</b><small>退押金後</small></span></td></tr>
+          <tr><th scope="row">栂池高原<small>D6 · 2/20 六</small></th><td><span class="l">1 日券</span><span><b>¥9,800</b><small>2 日券 ¥17,400，要連續兩天</small></span></td><td><span class="l">半日、時數券</span><span>午前、午後各 <b>¥7,800</b><small>上午到 13:00，下午 12:00 起</small></span></td><td><span class="l">夜滑</span><span>本季停辦</span></td><td class="buy"><span class="l">我們買</span><span>1 日券 <b>¥9,800</b></span></td></tr>
+        </tbody>
+        <tfoot><tr><td colspan="4">5 天每人合計<small>3 人共 ¥119,400</small></td><td class="buy"><b>¥39,800</b></td></tr></tfoot>
+      </table>
+      <ul class="tix-notes">
+        <li>石打丸山那天只滑到 13:00 就上路，買 4 小時券比 1 日券省 ¥2,000。線上的「國內居住者割」¥5,200 起，限住在日本的人。</li>
+        <li>Hakuba 47 和五竜共用一張票。¥500 押金還卡時退；線上加值 ¥8,200 要手上先有 IC 卡。</li>
+        <li>2/21 想加滑：Hakuba Valley 全山通票 1 日 ¥11,100、2 日 ¥21,800、3 日 ¥32,200。47 加栂池分開買是 ¥19,300，比 2 日通票便宜 ¥2,500。</li>
+        <li>買票前再看一次官網，各雪場的連結在下面每張卡片裡。</li>
+      </ul>
     </div>
 
     <div class="pager" id="pg-resorts" data-unit="座">
@@ -765,14 +814,14 @@ footer a { word-break: break-word; }
             <ul><li>中級者練轉彎節奏的好地方</li><li>有夜滑，適合不想太早收工的人</li></ul>
           </div>
           <dl class="facts">
-            <div><dt>1 日券</dt><dd class="num">¥5,500（2025-26 季）</dd></div>
-            <div><dt>夜滑</dt><dd>有（2025-26 季 17:00–19:00）</dd></div>
+            <div><dt>1 日券</dt><dd class="num">¥5,500（8:00–17:00）</dd></div>
+            <div><dt>夜滑</dt><dd>有，本季到 3/27。上季 17:00–19:00，夜滑券 ¥1,500</dd></div>
             <div><dt>交通</dt><dd>湯澤 IC 約 5 分，越後湯澤站約 10–12 分</dd></div>
           </dl>
         </div>
         <div class="day-links">
           <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%B2%A9%E5%8E%9F%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4&amp;query_place_id=ChIJT6tVFAEDHmAR2qmwlNiVyIo" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Google 地圖</a>
-          <a class="map-btn" href="https://iwa-ppara.com/" target="_blank" rel="noopener">官方網站 ↗</a>
+          <a class="map-btn" href="https://iwa-ppara.com/price/" target="_blank" rel="noopener">官方票價 ↗</a>
         </div>
       </article>
 
@@ -795,14 +844,17 @@ footer a { word-break: break-word; }
             <ul><li>三俣站有大型纜車，從停車場直接上山</li><li>可經「ドラゴンドラ」連到苗場</li><li>高處受風影響大，停駛時改滑下部或換場</li></ul>
           </div>
           <dl class="facts">
-            <div><dt>1 日券</dt><dd class="num">¥7,500（2025-26 季，2026-27 預計調漲）</dd></div>
-            <div><dt>夜滑</dt><dd>無</dd></div>
+            <div><dt>1 日券</dt><dd class="num">¥8,500（上季 ¥7,500）</dd></div>
+            <div><dt>半日券</dt><dd class="num">午前 ¥6,800（8:00–13:00），午後 ¥6,200（11:45–16:30）</dd></div>
+            <div><dt>夜滑</dt><dd>無。三俣纜車 8:00–16:30</dd></div>
+            <div><dt>本季</dt><dd>開季雪少，12/7 停業，12/23 重開神樂區。出發前看官網營業狀況</dd></div>
             <div><dt>交通</dt><dd>越後湯澤經國道 17 號約 25–30 分，停三俣站</dd></div>
           </dl>
         </div>
         <div class="day-links">
           <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E3%81%8B%E3%81%90%E3%82%89%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4&amp;query_place_id=ChIJMWthLKwAHmARHgO8fWUWqIU" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Google 地圖</a>
           <a class="map-btn" href="https://www.princehotels.co.jp/ski/kagura/winter/coursemap/" target="_blank" rel="noopener">官方雪道圖 ↗</a>
+          <a class="map-btn" href="https://www.princehotels.co.jp/ski/kagura/winter/lift/" target="_blank" rel="noopener">官方票價 ↗</a>
         </div>
       </article>
 
@@ -825,14 +877,15 @@ footer a { word-break: break-word; }
             <ul><li>夜滑規模大，住湯澤期間都能來</li><li>最大斜度 33°，上級道也有挑戰性</li></ul>
           </div>
           <dl class="facts">
-            <div><dt>1 日券</dt><dd class="num">¥8,500（2026-27 季報導價）</dd></div>
-            <div><dt>夜滑</dt><dd>有（2025-26 季 16:00–20:00，至 2/28）</dd></div>
+            <div><dt>1 日券</dt><dd class="num">¥8,500，線上 ¥7,900（過閘起算 8.5 小時）</dd></div>
+            <div><dt>4 小時券</dt><dd class="num">¥6,500，Day 4 買這張</dd></div>
+            <div><dt>夜滑</dt><dd>12/26 到 2/27 每天 16:00–20:00，夜滑券 ¥3,800</dd></div>
             <div><dt>交通</dt><dd>越後湯澤往北約 15 分</dd></div>
           </dl>
         </div>
         <div class="day-links">
           <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E7%9F%B3%E6%89%93%E4%B8%B8%E5%B1%B1%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4&amp;query_place_id=ChIJ108s89YAHmARq1uR4sO9_4I" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Google 地圖</a>
-          <a class="map-btn" href="https://niigata-kankou.or.jp/ski/10693" target="_blank" rel="noopener">新潟觀光介紹 ↗</a>
+          <a class="map-btn" href="https://ishiuchi.or.jp/winter/price/" target="_blank" rel="noopener">官方票價 ↗</a>
         </div>
       </article>
 
@@ -855,7 +908,8 @@ footer a { word-break: break-word; }
             <ul><li>單板玩家首選</li><li>北阿爾卑斯山景就在背後</li></ul>
           </div>
           <dl class="facts">
-            <div><dt>1 日券</dt><dd class="num">¥10,000（2026-27 季，含 ¥500 IC 卡押金；線上加值 ¥8,200）</dd></div>
+            <div><dt>1 日券</dt><dd class="num">¥10,000，含 IC 卡押金 ¥500。線上新購 ¥9,500，線上加值 ¥8,200</dd></div>
+            <div><dt>半日券</dt><dd class="num">¥8,500（上午到 13:00，下午 12:00 起）</dd></div>
             <div><dt>交通</dt><dd>白馬村約 10 分</dd></div>
           </dl>
         </div>
@@ -884,13 +938,15 @@ footer a { word-break: break-word; }
             <ul><li>初級 50%、中級 30%、上級 20%</li><li>最大斜度 35°</li></ul>
           </div>
           <dl class="facts">
-            <div><dt>1 日券</dt><dd class="num">¥9,800（2026-27 季）</dd></div>
+            <div><dt>1 日券</dt><dd class="num">¥9,800，2 日券 ¥17,400</dd></div>
+            <div><dt>半日券</dt><dd class="num">午前、午後各 ¥7,800</dd></div>
+            <div><dt>夜滑</dt><dd>本季停辦</dd></div>
             <div><dt>交通</dt><dd>白馬村往北約 15–20 分</dd></div>
           </dl>
         </div>
         <div class="day-links">
           <a class="map-btn" href="https://www.google.com/maps/search/?api=1&amp;query=%E6%A0%82%E6%B1%A0%E9%AB%98%E5%8E%9F%E3%82%B9%E3%82%AD%E3%83%BC%E5%A0%B4&amp;query_place_id=ChIJJaFBg9zM918RLsWB-s8oaI0" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Google 地圖</a>
-          <a class="map-btn" href="https://hakubavalley.com/en/" target="_blank" rel="noopener">Hakuba Valley 官網 ↗</a>
+          <a class="map-btn" href="https://www.tsugaike.gr.jp/snow/price" target="_blank" rel="noopener">官方票價 ↗</a>
         </div>
       </article>
     </div>
@@ -948,13 +1004,13 @@ footer a { word-break: break-word; }
       <p class="sub">每人金額，3 人分攤，單位日圓。住宿已經訂好，金額各自對帳；機票還沒買，兩項都不計入合計。</p>
     </div>
     <div class="panel cost-bars" id="cost-bars">
-      <div class="cb"><span class="lbl">纜車票 5 天<small>5 座雪場，不含 2/21</small></span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val num">¥41,300</span></div>
-      <div class="cb"><span class="lbl">餐飲與泡湯<small>8 天，約 ¥5,000/天</small></span><span class="track"><span class="fill" style="width:96.9%"></span></span><span class="val num">¥40,000</span></div>
-      <div class="cb"><span class="lbl">租車 7 天<small>含保險、甩尾費</small></span><span class="track"><span class="fill" style="width:79.7%"></span></span><span class="val num">¥32,900</span></div>
-      <div class="cb"><span class="lbl">新幹線<small>上野 → 湯澤、長野 → 上野</small></span><span class="track"><span class="fill" style="width:36.1%"></span></span><span class="val num">¥14,900</span></div>
-      <div class="cb"><span class="lbl">油錢與高速費<small>約 450 km，估算</small></span><span class="track"><span class="fill" style="width:9%"></span></span><span class="val num">¥3,700</span></div>
-      <div class="cb opt"><span class="lbl">雪具雪衣租借<small>選配，自備則免</small></span><span class="track"><span class="fill" style="width:87.2%"></span></span><span class="val num">¥36,000</span></div>
-      <div class="cb total"><span class="lbl">每人合計<small>自備雪具，不含住宿機票</small></span><span></span><span class="val num">¥132,800</span></div>
+      <div class="cb"><span class="lbl">纜車票 5 天<small>5 座雪場，不含 2/21</small></span><span class="track"><span class="fill" style="width:99.5%"></span></span><span class="val num">¥39,800</span></div>
+      <div class="cb"><span class="lbl">餐飲與泡湯<small>8 天，約 ¥5,000/天</small></span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val num">¥40,000</span></div>
+      <div class="cb"><span class="lbl">租車 7 天<small>含保險、甩尾費</small></span><span class="track"><span class="fill" style="width:82.3%"></span></span><span class="val num">¥32,900</span></div>
+      <div class="cb"><span class="lbl">新幹線<small>上野 → 湯澤、長野 → 上野</small></span><span class="track"><span class="fill" style="width:37.3%"></span></span><span class="val num">¥14,900</span></div>
+      <div class="cb"><span class="lbl">油錢與高速費<small>約 450 km，估算</small></span><span class="track"><span class="fill" style="width:9.3%"></span></span><span class="val num">¥3,700</span></div>
+      <div class="cb opt"><span class="lbl">雪具雪衣租借<small>選配，自備則免</small></span><span class="track"><span class="fill" style="width:90%"></span></span><span class="val num">¥36,000</span></div>
+      <div class="cb total"><span class="lbl">每人合計<small>自備雪具，不含住宿機票</small></span><span></span><span class="val num">¥131,300</span></div>
     </div>
 
     <div class="table-wrap">
@@ -967,11 +1023,11 @@ footer a { word-break: break-word; }
           <tr><th scope="row">油錢與高速費</th><td class="d">油錢約 ¥6,500，高速約 ¥4,500，都是估算</td><td class="n">¥3,700</td></tr>
           <tr class="grp"><th colspan="3">個人</th></tr>
           <tr><th scope="row">新幹線</th><td class="d">上野 → 越後湯澤約 6,690（推算）＋長野 → 上野 8,240</td><td class="n">¥14,900</td></tr>
-          <tr><th scope="row">纜車票 5 天</th><td class="d">岩原 5,500＋神樂 8,000＋石打丸山 8,500＋47 9,500＋栂池 9,800</td><td class="n">¥41,300</td></tr>
+          <tr><th scope="row">纜車票 5 天</th><td class="d">岩原 5,500＋神樂 8,500＋石打丸山 4 小時券 6,500＋47 9,500＋栂池 9,800</td><td class="n">¥39,800</td></tr>
           <tr><th scope="row">餐飲與泡湯 8 天</th><td class="d">每天約 ¥5,000，含溫泉入湯稅</td><td class="n">¥40,000</td></tr>
           <tr><th scope="row">雪具雪衣租借（選配）</th><td class="d">全套雪板、雪鞋、雪衣褲，6 天</td><td class="n">¥36,000</td></tr>
         </tbody>
-        <tfoot><tr><td colspan="2">每人合計（自備雪具／全程租借）</td><td class="n">¥132,800／¥168,800</td></tr></tfoot>
+        <tfoot><tr><td colspan="2">每人合計（自備雪具／全程租借）</td><td class="n">¥131,300／¥167,300</td></tr></tfoot>
       </table>
     </div>
     <p class="excl">不含住宿、機票和旅遊保險。2/21 如果滑雪，全山通票約 ¥11,100 另計。Nippon 冬季每天另收 ¥330，還沒確認報價是否已含，最多再加約 ¥2,300（3 人合計）。車價查於 2026/12/23。</p>
@@ -989,8 +1045,8 @@ footer a { word-break: break-word; }
       </div>
       <div class="calc-out" aria-live="polite">
         <p class="calc-k">3 人合計，不含住宿機票</p>
-        <p class="calc-v" id="calc-total">¥398,400</p>
-        <p class="calc-s" id="calc-sub">全員自備雪具 · 平均每人 ¥132,800</p>
+        <p class="calc-v" id="calc-total">¥393,900</p>
+        <p class="calc-s" id="calc-sub">全員自備雪具 · 平均每人 ¥131,300</p>
       </div>
     </div>
   </section>
@@ -1613,7 +1669,7 @@ footer a { word-break: break-word; }
   }
 
   /* ---------- Calculator ---------- */
-  var BASE = 132800, RENT = 36000, PEOPLE = 3;
+  var BASE = 131300, RENT = 36000, PEOPLE = 3;
   var seg = document.getElementById('rent-seg'), totalEl = document.getElementById('calc-total'), subEl = document.getElementById('calc-sub');
   var shown = BASE * PEOPLE, tweenId = 0;
   function tween(to) {
