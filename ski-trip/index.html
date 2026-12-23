@@ -213,6 +213,17 @@ h2 { font-size: 28px; font-weight: 700; }
 .tag.move { background: var(--flag-soft); color: var(--flag); border-color: transparent; font-weight: 500; }
 .day h3 { font-size: 21px; font-weight: 700; }
 .day h3 .en { font-family: var(--font-sign); font-weight: 600; color: var(--muted); font-size: 18px; margin-left: 6px; letter-spacing: 0.02em; }
+.eats { list-style: none; margin: 14px 0 0; padding: 4px 18px; }
+.eats li { display: grid; grid-template-columns: 6em minmax(0, 1fr) minmax(0, 1fr); gap: 16px; padding-block: 14px; border-top: 1px solid var(--line); }
+.eats li:first-child { border-top: 0; }
+.e-day b { display: block; font-family: var(--font-sign); font-size: 24px; line-height: 1.1; color: var(--ice); font-variant-numeric: tabular-nums; }
+.e-day span { font-size: 13.5px; color: var(--muted); }
+.eats h4 { font-size: 16px; margin: 0; }
+.eats p { font-size: 14.5px; color: var(--muted); margin: 3px 0 0; }
+.eats p b { color: var(--flag); font-weight: 700; }
+.e-k { display: inline-block; margin-right: 7px; padding: 0 6px; border-radius: 4px; font-size: 13px; background: var(--flag-soft); color: var(--flag); }
+.e-k.play { background: var(--ice-soft); color: var(--ice); }
+@media (max-width: 720px) { .eats li { grid-template-columns: 4.6em minmax(0, 1fr); gap: 8px 12px; } .eats li > div:last-child { grid-column: 2; } }
 .sched { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
 .sched li { display: grid; grid-template-columns: 4.6em minmax(0, 1fr); gap: 12px; padding-block: 7px; border-top: 1px dashed var(--line); }
 .sched li:first-child { border-top: 0; padding-top: 0; }
@@ -357,6 +368,7 @@ footer a { word-break: break-word; }
       <a href="#route">路線圖</a>
       <a href="#days">每日行程</a>
       <a href="#resorts">雪場</a>
+      <a href="#eat">吃喝玩</a>
       <a href="#cost">費用</a>
       <a href="#drive">自駕須知</a>
       <a href="#checklist">清單</a>
@@ -402,7 +414,7 @@ footer a { word-break: break-word; }
         <p class="kicker">DAY 8 · 2/22（一）</p>
         <p class="when num">13:00<small>長野站東口還車</small></p>
         <h3>長野逛街、還車、解散</h3>
-        <p>08:00 從白馬出發，09:00 到長野。行李和雪板留在車上，先去買東西，<strong>加滿油還車</strong>後搭北陸新幹線回上野。</p>
+        <p>08:00 從白馬出發，09:00 到長野。行李和雪板留在車上，先去善光寺和 Sport Depot，<strong>加滿油還車</strong>後搭北陸新幹線回上野。</p>
       </div>
     </div>
     <div class="free">
@@ -466,7 +478,7 @@ footer a { word-break: break-word; }
           <h3>上野 → 越後湯澤 → 民宿</h3>
           <ol class="sched">
             <li><time>清晨</time><p>夜班機抵達東京。成田搭 Skyliner 到上野約 45 分鐘，¥2,580。</p></li>
-            <li><time>11:00</time><p>從上野搭<strong>上越新幹線</strong>，約 1 小時 20 分到越後湯澤。</p></li>
+            <li><time>11:00</time><p>從上野搭<strong>上越新幹線</strong>，約 1 小時 20 分到越後湯澤。車站裡有<strong>爆彈飯糰</strong>，先買來當午餐。</p></li>
             <li><time>13:00</time><p>到 <strong>Nippon Rent-A-Car 越後湯沢店</strong>取車，車站步行 5 分鐘，營業 08:00 到 19:00。確認 <strong>雪胎、ETC 卡、免責險和 NOC 險</strong>，拍下車身刮痕。</p></li>
             <li><time>15:00</time><p>入住南魚沼的民宿。周圍是稻田，附近餐廳要開車，先在超市買好晚餐食材。</p></li>
             <li><time>入住前</time><p class="opt">跟房東確認停車位、除雪，以及雪具放在哪裡。</p></li>
@@ -484,6 +496,7 @@ footer a { word-break: break-word; }
             <li><time>09:00</time><p>暖身日。寬敞主雪道，坡度平順，適合找回腳感、練 S-turn 與 Carving。</p></li>
             <li><time>12:00</time><p>山腳餐廳午餐。</p></li>
             <li><time>傍晚</time><p class="opt">2025-26 季資料：週六夜滑到 20:00，平日 17:00 至 19:00。</p></li>
+            <li><time>18:00</time><p>晚餐到湯澤町的<strong>人參亭</strong>吃炸豬排，不收訂位，吃完再開回住處。</p></li>
           </ol>
           <p class="planb"><b>想多練黑線</b>可以把這天換成上越國際滑雪場，離住處近。資料記載最大斜度 38°，但黑道數量不清楚，出發前先看雪道圖。</p>
           <div class="day-links"><button type="button" class="map-btn" data-goto="iwappara">看雪場介紹</button></div>
@@ -500,7 +513,8 @@ footer a { word-break: break-word; }
             <li><time>08:30</time><p>搭纜車上山，先在三俣區熟悉雪況，再往<strong>神樂主雪道</strong>。海拔最高 1,845 m，2 月雪質乾爽。</p></li>
             <li><time>12:00</time><p>山頂餐廳吃拉麵或咖哩飯。</p></li>
             <li><time>14:00</time><p><strong>想練黑線：</strong>林間エキスパートコース，661 m，最大約 30°，非壓雪，只給上級者。先在壓雪的黑道熱身，再進去。</p></li>
-            <li><time>15:30</time><p>下山回住處。</p></li>
+            <li><time>15:30</time><p>下山，到停車場附近的<strong>街道の湯</strong>泡湯，¥850。</p></li>
+            <li><time>18:00</time><p>回程吃<strong>へぎそば</strong>（そば処 富永），最後點餐 19:00。</p></li>
           </ol>
           <p class="planb"><b>強風備案</b>神樂海拔高，上部纜車遇強風會停。改滑下部，或天氣允許時改去石打丸山。</p>
           <div class="day-links"><button type="button" class="map-btn" data-goto="kagura">看雪場介紹</button></div>
@@ -518,6 +532,7 @@ footer a { word-break: break-word; }
             <li><time>10:30</time><p>石打丸山滑半天。雪道多、視野開闊，和 GALA 湯澤、湯澤高原相連。</p></li>
             <li><time>13:00</time><p>出發：關越道 → 長岡 JCT → 北陸道 → 糸魚川 IC → 國道 148 號南下白馬，約 3–3.5 小時。</p></li>
             <li><time>16:30</time><p>天黑前抵達白馬，入住みそら野的飯店，住 2 晚。<strong>入住時間 15:00 到 22:00</strong>，遇大雪繞路會晚到的話，先打電話。</p></li>
+            <li><time>18:30</time><p>晚餐到 Echoland 的<strong>白馬食堂</strong>吃定食，最後點餐 20:30，不收訂位。</p></li>
           </ol>
           <p class="planb"><b>路況備案</b>國道 148 號大雪時可能預防性封路。出發前查路況，不通就改走北陸道 → 上越 JCT → 上信越道 → 長野 → 白馬，約多 30 到 40 分。這樣走會經過長野，可以順便把 2/22 要買的東西先買好。</p>
           <div class="day-links"><button type="button" class="map-btn" data-goto="ishiuchi">看雪場介紹</button></div>
@@ -533,7 +548,8 @@ footer a { word-break: break-word; }
             <li><time>08:30</time><p>出發，車程約 10 分。</p></li>
             <li><time>09:00</time><p>買 47 與五竜的共用一日券，兩個雪場山頂相通。47 的地形公園和樹林區很受單板玩家喜愛；五竜那側坡面寬，適合想輕鬆滑的人。</p></li>
             <li><time>15:30</time><p>回村裡休息。</p></li>
-            <li><time>晚上</time><p>週五晚上白馬餐廳人多，請先訂位。</p></li>
+            <li><time>17:30</time><p>提早吃晚餐，週五人多，請先訂位。</p></li>
+            <li><time>19:00</time><p><strong>第 57 屆八方尾根火祭り</strong>，火把滑降和花火。這屆的時間還沒公布，上一屆 19:30 開始、20:30 放花火。</p></li>
           </ol>
           <div class="day-links"><button type="button" class="map-btn" data-goto="hakuba47">看雪場介紹</button></div>
         </div>
@@ -550,6 +566,7 @@ footer a { word-break: break-word; }
             <li><time>09:00</time><p>下半部是寬闊的緩坡，滑起來輕鬆；上半部有林間路線。適合放鬆滑、拍合照。</p></li>
             <li><time>12:30</time><p>午餐。</p></li>
             <li><time>15:30</time><p>收工，回みそら野<strong>換住 Pension</strong>，住 2 晚。住宿費到現場付日圓現金。</p></li>
+            <li><time>19:30</time><p>開車約 30 分到<strong>大町溫泉鄉看花火</strong>，約 20:50 開始，現場有餐車。天氣差會取消，雪大就別去。</p></li>
           </ol>
           <div class="day-links"><button type="button" class="map-btn" data-goto="tsugaike">看雪場介紹</button></div>
         </div>
@@ -562,7 +579,8 @@ footer a { word-break: break-word; }
           <h3>自由日</h3>
           <ol class="sched">
             <li><time>方案 A</time><p>再滑一天白馬的其他雪場。全山通票 1 日約 ¥11,100（2026-27 季資料）。</p></li>
-            <li><time>方案 B</time><p>休息、泡湯、逛白馬村，不排滑雪。</p></li>
+            <li><time>方案 B</time><p>休息、泡湯，或搭纜車上<strong>白馬岩岳</strong>的觀景台，不滑雪也能上去。</p></li>
+            <li><time>18:00</time><p>最後一晚吃 <strong>Izakaya Hie</strong>，要先訂位。</p></li>
           </ol>
         </div>
       </li>
@@ -575,10 +593,12 @@ footer a { word-break: break-word; }
           <ol class="sched">
             <li><time>07:30</time><p>Pension 退房、裝車，確認行李與雪具。</p></li>
             <li><time>08:00</time><p>出發往長野，約 1 小時。</p></li>
-            <li><time>09:00</time><p>到長野。<strong>行李和雪板留在車上</strong>，逛善光寺和車站商場買東西。</p></li>
-            <li><time>12:30</time><p>加滿油，開回長野站東口。</p></li>
+            <li><time>09:00</time><p>先到<strong>善光寺</strong>，停車 2 小時約 ¥600。行李和雪板留在車上。</p></li>
+            <li><time>10:15</time><p><strong>Sport Depot 長野店</strong>看滑雪用具，10:00 開門。</p></li>
+            <li><time>12:15</time><p>加滿油，開回長野站東口。</p></li>
             <li><time>13:00</time><p><strong>Nippon 長野駅東口店還車</strong>，營業 08:00 到 20:00，步行 5 分鐘到車站。</p></li>
-            <li><time>13:30</time><p>搭<strong>北陸新幹線</strong>回上野，約 1 小時 30 分，15:00 前後到。</p></li>
+            <li><time>13:15</time><p>車站 MIDORI 吃信州蕎麥麵、買伴手禮。</p></li>
+            <li><time>14:30</time><p>搭<strong>北陸新幹線</strong>回上野，約 1 小時 30 分，16:00 前後到。</p></li>
           </ol>
           <p class="planb"><b>還車時間</b>13:00 前還都是同一個價錢。拖到 15:00 多 ¥5,060，傍晚再還就等於多租一天，多 ¥11,880。想在長野過夜的話，直接改成 2/23 早上還。</p>
         </div>
@@ -744,6 +764,43 @@ footer a { word-break: break-word; }
     </div>
   </section>
 
+  <section class="section wrap" id="eat">
+    <div class="section-head">
+      <p class="kicker">EAT &amp; PLAY</p>
+      <h2>吃喝玩</h2>
+      <p class="sub">按每天路線排，已避開查得到的公休日。小店的雪季營業時間常變，去之前看店家 Instagram 或打電話。</p>
+    </div>
+    <div class="meet">
+      <div class="panel">
+        <p class="kicker">2/19（五）晚上</p>
+        <p class="when num">火祭り<small>白馬八方尾根</small></p>
+        <h3>第 57 屆八方尾根火祭り</h3>
+        <p>滑雪者舉火把滑下雪道，最後放花火。白馬村官網已列出日期，時間還沒公布。上一屆是 19:30 火把滑降、20:30 花火。</p>
+      </div>
+      <div class="panel">
+        <p class="kicker">2/20（六）晚上</p>
+        <p class="when num">20:50<small>大町溫泉鄉</small></p>
+        <h3>夢花火と音の祭典</h3>
+        <p>太鼓表演加花火，免費入場，從白馬開車約 30 分。停車位有限，天氣差會取消。<strong>開車的人不要喝酒</strong>。</p>
+      </div>
+    </div>
+    <ol class="eats panel">
+      <li><div class="e-day"><b>2/15</b><span>一 · 湯澤</span></div><div><h4><span class="e-k">吃</span>住處自己煮</h4><p>取車後先去超市買食材。</p></div><div><h4><span class="e-k play">玩</span>ぽんしゅ館試清酒</h4><p>在車站裡，¥500 換 5 枚代幣。<b>要開車的人不能喝</b>。</p></div></li>
+      <li><div class="e-day"><b>2/16</b><span>二 · 湯澤</span></div><div><h4><span class="e-k">吃</span>人參亭 · 炸豬排</h4><p>11:30 到 20:30，不收訂位。招牌是越後もち豚。</p></div><div><h4><span class="e-k play">玩</span>街道の湯週二公休</h4><p>想泡湯改明天。</p></div></li>
+      <li><div class="e-day"><b>2/17</b><span>三 · 湯澤</span></div><div><h4><span class="e-k">吃</span>そば処 富永 · へぎそば</h4><p>在南魚沼，最後點餐 19:00。週二公休。</p></div><div><h4><span class="e-k play">玩</span>街道の湯</h4><p>道の駅みつまた旁邊，10:00 到 21:00，¥850。神樂滑完直接去。</p></div></li>
+      <li><div class="e-day"><b>2/18</b><span>四 · 白馬</span></div><div><h4><span class="e-k">吃</span>白馬食堂 · 定食</h4><p>Echoland，17:30 到 21:00，不收訂位。</p></div><div><h4><span class="e-k play">玩</span>飯店溫泉</h4><p>長途開車日，早點休息。Izakaya Hie 週四公休。</p></div></li>
+      <li><div class="e-day"><b>2/19</b><span>五 · 白馬</span></div><div><h4><span class="e-k">吃</span>Tori Co. · 烤雞串</h4><p>Echoland 一帶，17:30 到 21:00。高橋家週五公休，別撲空。</p></div><div><h4><span class="e-k play">玩</span>八方尾根火祭り</h4><p>火把滑降加花火，吃完過去。</p></div></li>
+      <li><div class="e-day"><b>2/20</b><span>六 · 白馬</span></div><div><h4><span class="e-k">吃</span>花火會場餐車</h4><p>18:00 開始賣。想坐著吃就在白馬先吃。</p></div><div><h4><span class="e-k play">玩</span>大町溫泉鄉花火</h4><p>約 20:50 開始，免費。</p></div></li>
+      <li><div class="e-day"><b>2/21</b><span>日 · 白馬</span></div><div><h4><span class="e-k">吃</span>Izakaya Hie · 居酒屋</h4><p>在みそら野，要訂位。每人至少點一杯飲料。</p></div><div><h4><span class="e-k play">玩</span>八方の湯或みみずくの湯</h4><p>¥1,000／¥800。午餐可吃高橋家的擔擔麵，雪季可能排到 1 小時。</p></div></li>
+      <li><div class="e-day"><b>2/22</b><span>一 · 長野</span></div><div><h4><span class="e-k">吃</span>車站 MIDORI · 信州蕎麥</h4><p>還車後吃。伴手禮在 2 樓 ORAHO。</p></div><div><h4><span class="e-k play">玩</span>善光寺、Sport Depot</h4><p>都在還車前去。</p></div></li>
+    </ol>
+    <div class="free">
+      <div><h4>Sport Depot 長野店</h4><p>10:00 到 21:00，有停車場，賣滑雪板、單板、雪衣、護目鏡和保養用品，可辦免稅。</p></div>
+      <div><h4>免稅改成先付後退</h4><p>2026/11/1 起先付含稅價，90 天內出境時在機場讓海關確認，再退稅。未稅滿 ¥5,000 才能辦，<strong>帶護照去</strong>。</p></div>
+      <div><h4>南魚沼本氣丼</h4><p>當地餐廳的冬季丼飯活動，到 2027 年 2 月下旬。2/16 或 2/17 午餐可以找一家，店家名單看 majidon.jp。</p></div>
+    </div>
+  </section>
+
   <section class="section wrap" id="cost">
     <div class="section-head">
       <p class="kicker">BUDGET</p>
@@ -881,12 +938,13 @@ footer a { word-break: break-word; }
       <li><label><input type="checkbox" id="ck-stay"><span>三處住宿：問停車位、除雪，以及雪具放哪裡</span></label></li>
       <li><label><input type="checkbox" id="ck-pension"><span>帶夠日圓現金，付 2/20 到 2/22 的 Pension</span></label></li>
       <li><label><input type="checkbox" id="ck-ticket"><span>網路預購纜車票（白馬 47、栂池有線上價）</span></label></li>
+      <li><label><input type="checkbox" id="ck-dinner"><span>訂位：2/19 晚餐，2/21 Izakaya Hie</span></label></li>
       <li><label><input type="checkbox" id="ck-gear"><span>確認誰自備雪具、誰要租借</span></label></li>
       <li><label><input type="checkbox" id="ck-buy"><span>自購排汗層、雪襪、防水手套、護目鏡</span></label></li>
       <li><label><input type="checkbox" id="ck-ins"><span>買含滑雪意外的旅遊保險</span></label></li>
     </ul>
     <div class="check-meta">
-      <span>已完成 <b id="check-count">0</b> / <span id="check-total">10</span> · 勾選紀錄只存在這台裝置</span>
+      <span>已完成 <b id="check-count">0</b> / <span id="check-total">11</span> · 勾選紀錄只存在這台裝置</span>
       <button type="button" class="reset" id="check-reset">全部取消勾選</button>
     </div>
   </section>
@@ -904,6 +962,9 @@ footer a { word-break: break-word; }
     <li><a href="https://www.japan.travel/en/au/plan/expressway-passes" target="_blank" rel="noopener">日本高速公路周遊券現況（JEP 已停售）</a></li>
     <li><a href="https://jr-shinkansen.net/articles/fare-hokuriku/" target="_blank" rel="noopener">北陸新幹線票價</a></li>
     <li><a href="https://skyticket.jp/rentacar/koushinetsu/niigata/echigoyuzawa_station/" target="_blank" rel="noopener">越後湯澤站租車價格（Skyticket）</a> · <a href="https://www.nipponrentacar.co.jp/service/oneway.html" target="_blank" rel="noopener">Nippon 甩尾費</a> · <a href="https://www.nipponrentacar.co.jp/car_price/option/studless-tire.html" target="_blank" rel="noopener">雪胎標配地區</a></li>
+    <li><a href="https://www.vill.hakuba.nagano.jp/events/" target="_blank" rel="noopener">八方尾根火祭り日期（白馬村）</a> · <a href="https://www.tateyamaprince.co.jp/info/detail.html?CN=169692" target="_blank" rel="noopener">大町溫泉鄉花火（立山王子飯店）</a></li>
+    <li><a href="https://www.alpen-group.jp/store/sportsdepo_alpen/shop_search/detail.php?shopid=7507" target="_blank" rel="noopener">Sport Depot 長野店</a> · <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank" rel="noopener">免稅新制（觀光廳）</a></li>
+    <li><a href="https://ninjintei.net/" target="_blank" rel="noopener">人參亭</a> · <a href="https://www.instagram.com/tominaga__soba/" target="_blank" rel="noopener">そば処 富永</a> · <a href="https://www.instagram.com/hakuba_shokudou/" target="_blank" rel="noopener">白馬食堂</a> · <a href="https://hakubahospitalitygroup.com/winter/restaurants/tori-co/" target="_blank" rel="noopener">Tori Co.</a> · <a href="https://www.tablecheck.com/en/izakaya-hie/reserve" target="_blank" rel="noopener">Izakaya Hie 訂位</a></li>
   </ul>
 </footer>
 
