@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>湯澤白馬滑雪自駕</title>
+<meta name="claude:search" content="三人滑雪自駕行程頁：2/15 到 2/22 從越後湯澤取車、住湯澤與白馬、在長野還車。內容有每日時間表、可播放的路線動態地圖、五座雪場介紹、費用表與雪具租借計算器、雪地自駕須知和可勾選的出發前清單。可切換繁體與簡體。也可稱為滑雪旅行計畫、日本自駕行程表。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="2/15 湯澤集合、2/22 長野解散的 8 天 7 夜滑雪自駕提案：湯澤 3 晚、白馬 4 晚，含路線動態地圖、雪場介紹與費用預估。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -287,7 +288,7 @@ h2 { font-size: 28px; font-weight: 700; }
 .cb .lbl small { display: block; font-size: 12px; color: var(--muted); line-height: 1.3; }
 .cb.total { border-top: 2px solid var(--ink); padding-top: 10px; font-weight: 700; }
 .cb.total .val { font-size: 22px; color: var(--ice); }
-@media (max-width: 560px) { .cb { grid-template-columns: 7.2em minmax(0, 1fr) 5.4em; gap: 8px; } }
+@media (max-width: 560px) { .cb { grid-template-columns: 7.2em minmax(0, 1fr) 5.4em; gap: 8px; } .cb.total .val { font-size: 19px; } }
 .table-wrap { margin-top: 14px; overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--paper); }
 table.cost { width: 100%; min-width: 620px; border-collapse: collapse; font-size: 14.5px; }
 .cost th, .cost td { text-align: left; padding: 10px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
@@ -297,6 +298,7 @@ table.cost { width: 100%; min-width: 620px; border-collapse: collapse; font-size
 .cost tr.grp th { background: var(--snow); font-size: 13px; color: var(--ice); letter-spacing: 0.08em; }
 .cost tfoot td { border-bottom: 0; background: var(--ice-soft); font-weight: 700; }
 .cost tfoot td.n { font-size: 21px; color: var(--ice); }
+@media (max-width: 560px) { table.cost { min-width: 0; font-size: 13.5px; } .cost th, .cost td { padding: 9px 10px; } .cost td.d { font-size: 12.5px; } .cost td.n { font-size: 16px; } .cost tfoot td.n { font-size: 16px; white-space: normal; } }
 .excl { margin-top: 10px; font-size: 14px; color: var(--muted); }
 .calc { margin-top: 16px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 20px; align-items: end; padding: 18px; }
 @media (max-width: 560px) { .calc { grid-template-columns: minmax(0, 1fr); } }
@@ -366,14 +368,14 @@ footer a { word-break: break-word; }
 <div class="hero-band">
   <canvas id="snow" aria-hidden="true"></canvas>
   <header class="hero wrap" id="top">
-    <div class="badges"><span class="badge">行程提案 v3</span><span class="eyebrow">2/15 湯澤集合 · 2/22 長野解散 · 4 人自駕</span></div>
+    <div class="badges"><span class="badge">行程提案 v4</span><span class="eyebrow">2/15 湯澤集合 · 2/22 長野解散 · 3 人自駕</span></div>
     <h1>越後湯澤・白馬<br>滑雪自駕 <span class="lat">8D7N</span></h1>
-    <p class="lede">給 <strong>4 位中級滑雪者</strong>的深冬提案。2/15 搭新幹線到越後湯澤取車，住一棟整屋民宿 3 晚，滑岩原、神樂、石打丸山。2/18 退房後開往白馬，住 4 晚，滑 Hakuba 47 與栂池。2/22 在長野站還車，搭北陸新幹線回東京，趕班機。</p>
+    <p class="lede">給 <strong>3 個人</strong>的深冬行程。2/15 從上野搭新幹線到越後湯澤取車，住民宿 3 晚，滑岩原、神樂、石打丸山。2/18 開往白馬住 4 晚，滑 Hakuba 47 與栂池。2/22 到長野逛街、還車，再搭新幹線回上野。</p>
     <dl class="spec">
       <div><dt>建議日期</dt><dd class="num">2/15–2/22<small>2027</small></dd></div>
       <div><dt>滑雪</dt><dd>5<small>天 · 5 座雪場</small></dd></div>
       <div><dt>住宿</dt><dd>3+4<small>晚 湯澤／白馬</small></dd></div>
-      <div><dt>每人預估</dt><dd>待報價</dd></div>
+      <div><dt>每人預估</dt><dd class="num">¥136,700<small>不含住宿機票</small></dd></div>
     </dl>
     <svg class="ridge" viewBox="0 0 880 56" preserveAspectRatio="none" aria-hidden="true">
       <path d="M0 52 L70 40 L120 46 L190 22 L230 34 L280 14 L330 30 L380 26 L430 44 L500 36 L560 10 L600 24 L640 18 L700 38 L760 30 L820 44 L880 40"/>
@@ -394,19 +396,19 @@ footer a { word-break: break-word; }
         <p class="kicker">DAY 1 · 2/15（一）</p>
         <p class="when num">13:00<small>越後湯澤站</small></p>
         <h3>集合、取車、入住</h3>
-        <p>班機抵達成田，搭<strong>上越新幹線</strong>直達越後湯澤，約 66 分鐘。13:00 在站前租車店取車，15:00 入住民宿。</p>
+        <p>11:00 前後從上野搭<strong>上越新幹線</strong>到越後湯澤。13:00 到車站步行 5 分鐘的 Nippon 租車店取車，15:00 入住民宿。</p>
       </div>
       <div class="panel">
         <p class="kicker">DAY 8 · 2/22（一）</p>
-        <p class="when num">09:00<small>長野站還車</small></p>
-        <h3>白馬出發、還車、解散</h3>
-        <p>08:00 從白馬出發，約 1 小時到長野站，<strong>加滿油還車</strong>，搭北陸新幹線回東京，再轉班機離開。</p>
+        <p class="when num">11:00<small>長野站東口還車</small></p>
+        <h3>長野逛街、還車、解散</h3>
+        <p>08:00 從白馬出發，09:00 到長野。行李和雪板留在車上，先去買東西，<strong>加滿油還車</strong>後搭北陸新幹線回上野。</p>
       </div>
     </div>
     <div class="free">
-      <div><h4>怎麼到越後湯澤</h4><p>成田或羽田到東京站，轉<strong>上越新幹線</strong>約 66 分鐘。班次與票價還沒查到，要確認。</p></div>
+      <div><h4>怎麼到越後湯澤</h4><p>從上野搭<strong>上越新幹線</strong>，約 1 小時 20 分，指定席單程約 ¥6,690（推算價，訂票時確認）。</p></div>
       <div><h4>2/21 自由日</h4><p>白馬村有多座雪場，全山通票 1 日約 ¥11,100。也可以留在住處休息泡湯，不排滑雪。</p></div>
-      <div><h4>結束後延伸</h4><p>2/22 可以直接搭班機離開，也可以在東京多留幾天再走。</p></div>
+      <div><h4>怎麼回上野</h4><p>長野搭<strong>北陸新幹線</strong>約 1 小時 30 分，指定席單程 ¥8,240。當天要搭飛機的話，選晚上的班機比較穩。</p></div>
     </div>
   </section>
 
@@ -461,11 +463,11 @@ footer a { word-break: break-word; }
         <div class="day-rail"><span class="day-k">DAY</span><span class="day-n">1</span><span class="day-date">2/15<small>一</small></span></div>
         <div class="day-body">
           <div class="tags"><span class="tag move">移動日</span><span class="tag">住 南魚沼大澤（民宿）</span></div>
-          <h3>成田 → 越後湯澤 → 民宿</h3>
+          <h3>上野 → 越後湯澤 → 民宿</h3>
           <ol class="sched">
-            <li><time>上午</time><p>班機抵達成田，到東京站轉<strong>上越新幹線</strong>，約 66 分鐘到越後湯澤。</p></li>
-            <li><time>13:00</time><p>越後湯澤站前租車店取車。確認 <strong>4WD、スタッドレス、ETC 卡、免責險</strong>，拍下車身刮痕。</p></li>
-            <li><time>15:00</time><p>入住民宿（南魚沼市大澤 930-1，房東 Junichi）。周圍是稻田，附近餐廳要開車，先在超市買好晚餐食材。</p></li>
+            <li><time>11:00</time><p>從上野搭<strong>上越新幹線</strong>，約 1 小時 20 分到越後湯澤。</p></li>
+            <li><time>13:00</time><p>到 <strong>Nippon Rent-A-Car 越後湯沢店</strong>取車，車站步行 5 分鐘，營業 08:00 到 19:00。確認 <strong>4WD、雪胎、ETC 卡、免責險</strong>，拍下車身刮痕。</p></li>
+            <li><time>15:00</time><p>入住南魚沼的民宿。周圍是稻田，附近餐廳要開車，先在超市買好晚餐食材。</p></li>
             <li><time>入住前</time><p class="opt">跟房東確認停車位、除雪，以及雪具放在哪裡。</p></li>
           </ol>
         </div>
@@ -516,7 +518,7 @@ footer a { word-break: break-word; }
             <li><time>13:00</time><p>出發：關越道 → 長岡 JCT → 北陸道 → 糸魚川 IC → 國道 148 號南下白馬，約 3–3.5 小時。</p></li>
             <li><time>16:30</time><p>天黑前抵達白馬村，入住八方或 Echoland 一帶。</p></li>
           </ol>
-          <p class="planb"><b>路況備案</b>國道 148 號大雪時可能預防性封路。出發前查路況，不通就改走北陸道 → 上越 JCT → 上信越道 → 長野 → 白馬，時間會明顯拉長。</p>
+          <p class="planb"><b>路況備案</b>國道 148 號大雪時可能預防性封路。出發前查路況，不通就改走北陸道 → 上越 JCT → 上信越道 → 長野 → 白馬，約多 30 到 40 分。這樣走會經過長野，可以順便把 2/22 要買的東西先買好。</p>
           <div class="day-links"><button type="button" class="map-btn" data-goto="ishiuchi">看雪場介紹</button></div>
         </div>
       </li>
@@ -567,14 +569,16 @@ footer a { word-break: break-word; }
         <div class="day-rail"><span class="day-k">DAY</span><span class="day-n">8</span><span class="day-date">2/22<small>一</small></span></div>
         <div class="day-body">
           <div class="tags"><span class="tag move">還車 · 解散</span><span class="tag move">移動 約 60 km</span></div>
-          <h3>白馬 → 長野站還車 → 東京</h3>
+          <h3>白馬 → 長野逛街、還車 → 上野</h3>
           <ol class="sched">
             <li><time>07:30</time><p>退房、裝車，確認行李與雪具。</p></li>
             <li><time>08:00</time><p>出發往長野，約 1 小時。</p></li>
-            <li><time>09:00</time><p>長野站<strong>加滿油還車</strong>。</p></li>
-            <li><time>10:00</time><p>搭<strong>北陸新幹線</strong>回東京，約 1 小時 20 分。之後搭班機離開。</p></li>
+            <li><time>09:00</time><p>到長野。<strong>行李和雪板留在車上</strong>，逛善光寺和車站商場買東西。</p></li>
+            <li><time>10:40</time><p>加滿油，開回長野站東口。</p></li>
+            <li><time>11:00</time><p><strong>Nippon 長野駅東口店還車</strong>，營業 08:00 到 20:00，步行 5 分鐘到車站。</p></li>
+            <li><time>11:30</time><p>搭<strong>北陸新幹線</strong>回上野，約 1 小時 30 分，13:00 前後到。</p></li>
           </ol>
-          <p class="planb"><b>班機提醒</b>成田 2/22 的班次要選下午的，早上的班次趕不上，例如新航 10:00、Scoot 08:50。班次以你實際買到的為準。</p>
+          <p class="planb"><b>班機提醒</b>機票還沒買，盡量選 2/22 晚上的班次。搭 16:30 左右的成田班機趕得上，但長野只能逛一個多小時，新幹線一延誤就危險。</p>
         </div>
       </li>
     </ol>
@@ -742,64 +746,84 @@ footer a { word-break: break-word; }
     <div class="section-head">
       <p class="kicker">BUDGET</p>
       <h2>費用預估</h2>
-      <p class="sub">每人金額，4 人分攤，單位日圓。湯澤民宿、租車、甩尾費、新幹線與機票還沒有報價，先不計入合計。</p>
+      <p class="sub">每人金額，3 人分攤，單位日圓。住宿已經訂好，金額各自對帳；機票還沒買，兩項都不計入合計。</p>
     </div>
     <div class="panel cost-bars" id="cost-bars">
-      <div class="cb"><span class="lbl">白馬住宿 4 晚<small>每人每晚約 ¥18,000</small></span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val num">¥72,000</span></div>
-      <div class="cb"><span class="lbl">纜車票 5 天<small>5 座雪場，不含 2/21</small></span><span class="track"><span class="fill" style="width:57.4%"></span></span><span class="val num">¥41,300</span></div>
-      <div class="cb"><span class="lbl">餐飲與泡湯<small>8 天，約 ¥5,000/天</small></span><span class="track"><span class="fill" style="width:55.6%"></span></span><span class="val num">¥40,000</span></div>
-      <div class="cb opt"><span class="lbl">雪具雪衣租借<small>選配，自備則免</small></span><span class="track"><span class="fill" style="width:50%"></span></span><span class="val num">¥36,000</span></div>
-      <div class="cb total"><span class="lbl">已知項目合計<small>自備雪具</small></span><span></span><span class="val num">¥153,300</span></div>
+      <div class="cb"><span class="lbl">纜車票 5 天<small>5 座雪場，不含 2/21</small></span><span class="track"><span class="fill" style="width:100%"></span></span><span class="val num">¥41,300</span></div>
+      <div class="cb"><span class="lbl">餐飲與泡湯<small>8 天，約 ¥5,000/天</small></span><span class="track"><span class="fill" style="width:96.9%"></span></span><span class="val num">¥40,000</span></div>
+      <div class="cb"><span class="lbl">租車 7 天<small>含 4WD、保險、甩尾費</small></span><span class="track"><span class="fill" style="width:89.1%"></span></span><span class="val num">¥36,800</span></div>
+      <div class="cb"><span class="lbl">新幹線<small>上野 → 湯澤、長野 → 上野</small></span><span class="track"><span class="fill" style="width:36.1%"></span></span><span class="val num">¥14,900</span></div>
+      <div class="cb"><span class="lbl">油錢與高速費<small>約 450 km，估算</small></span><span class="track"><span class="fill" style="width:9%"></span></span><span class="val num">¥3,700</span></div>
+      <div class="cb opt"><span class="lbl">雪具雪衣租借<small>選配，自備則免</small></span><span class="track"><span class="fill" style="width:87.2%"></span></span><span class="val num">¥36,000</span></div>
+      <div class="cb total"><span class="lbl">每人合計<small>自備雪具，不含住宿機票</small></span><span></span><span class="val num">¥136,700</span></div>
     </div>
 
     <div class="table-wrap">
       <table class="cost">
-        <thead><tr><th scope="col">項目</th><th scope="col">估算方式</th><th scope="col" style="text-align:right">每人</th></tr></thead>
+        <thead><tr><th scope="col">項目</th><th scope="col">怎麼算的</th><th scope="col" style="text-align:right">每人</th></tr></thead>
         <tbody>
-          <tr class="grp"><th colspan="3">住宿</th></tr>
-          <tr><th scope="row">湯澤民宿 3 晚（2/15–2/18）</th><td class="d">整棟民宿，房價待報價，4 人分攤</td><td class="n">待報價</td></tr>
-          <tr><th scope="row">白馬住宿 4 晚（2/18–2/22）</th><td class="d">旺季估算，每人每晚約 ¥18,000</td><td class="n">¥72,000</td></tr>
-          <tr class="grp"><th colspan="3">交通（4 人分攤）</th></tr>
-          <tr><th scope="row">租車 7 天（SUV 4WD 含スタッドレス）</th><td class="d">湯澤取車，還車地點待定，報價待取</td><td class="n">待報價</td></tr>
-          <tr><th scope="row">湯澤 → 長野甩尾費</th><td class="d">只有在長野還車才需要，跨縣，待報價</td><td class="n">待報價</td></tr>
-          <tr><th scope="row">油資、高速、停車</th><td class="d">行程約 450 km，待估</td><td class="n">待估</td></tr>
-          <tr><th scope="row">新幹線與機票</th><td class="d">東京 ↔ 越後湯澤、長野 → 東京，機票另計</td><td class="n">待報價</td></tr>
-          <tr class="grp"><th colspan="3">個人費用</th></tr>
+          <tr class="grp"><th colspan="3">車子（3 人分攤）</th></tr>
+          <tr><th scope="row">Sienta 7 人座，7 天</th><td class="d">¥95,700，含免責險和湯澤到長野的甩尾費 ¥9,680</td><td class="n">¥31,900</td></tr>
+          <tr><th scope="row">4WD 指定</th><td class="d">Nippon 官網 ¥1,650/天 × 7</td><td class="n">¥3,850</td></tr>
+          <tr><th scope="row">NOC 營業損失險</th><td class="d">7 天 ¥3,080</td><td class="n">¥1,030</td></tr>
+          <tr><th scope="row">油錢與高速費</th><td class="d">油錢約 ¥6,500，高速約 ¥4,500，都是估算</td><td class="n">¥3,700</td></tr>
+          <tr class="grp"><th colspan="3">個人</th></tr>
+          <tr><th scope="row">新幹線</th><td class="d">上野 → 越後湯澤約 6,690（推算）＋長野 → 上野 8,240</td><td class="n">¥14,900</td></tr>
           <tr><th scope="row">纜車票 5 天</th><td class="d">岩原 5,500＋神樂 8,000＋石打丸山 8,500＋47 9,500＋栂池 9,800</td><td class="n">¥41,300</td></tr>
           <tr><th scope="row">餐飲與泡湯 8 天</th><td class="d">每天約 ¥5,000，含溫泉入湯稅</td><td class="n">¥40,000</td></tr>
           <tr><th scope="row">雪具雪衣租借（選配）</th><td class="d">全套雪板、雪鞋、雪衣褲，6 天</td><td class="n">¥36,000</td></tr>
         </tbody>
-        <tfoot><tr><td colspan="2">已知項目合計（自備雪具／全程租借）</td><td class="n">¥153,300／¥189,300</td></tr></tfoot>
+        <tfoot><tr><td colspan="2">每人合計（自備雪具／全程租借）</td><td class="n">¥136,700／¥172,700</td></tr></tfoot>
       </table>
     </div>
-    <p class="excl">不含：湯澤民宿、租車、甩尾費、新幹線與機票。2/21 自選的纜車票（全山通票約 ¥11,100）也不計入。</p>
+    <p class="excl">不含住宿、機票和旅遊保險。2/21 如果滑雪，全山通票約 ¥11,100 另計。Nippon 冬季每天另收 ¥330，還沒確認報價是否已含，最多再加約 ¥2,300（3 人合計）。車價查於 2026/12/23。</p>
 
     <div class="panel calc">
       <div>
-        <p class="calc-q" id="rent-q">4 人中有幾位要租雪具？</p>
+        <p class="calc-q" id="rent-q">3 人中有幾位要租雪具？</p>
         <div class="seg" role="radiogroup" aria-labelledby="rent-q" id="rent-seg">
           <button type="button" role="radio" id="rent-0" data-n="0" aria-checked="true">0</button>
           <button type="button" role="radio" id="rent-1" data-n="1" aria-checked="false">1</button>
           <button type="button" role="radio" id="rent-2" data-n="2" aria-checked="false">2</button>
           <button type="button" role="radio" id="rent-3" data-n="3" aria-checked="false">3</button>
-          <button type="button" role="radio" id="rent-4" data-n="4" aria-checked="false">4</button>
         </div>
-        <p class="seg-hint">雪具租借每人 6 天約 ¥36,000，其他費用 4 人相同。</p>
+        <p class="seg-hint">雪具租借每人 6 天約 ¥36,000，其他費用 3 人相同。</p>
       </div>
       <div class="calc-out" aria-live="polite">
-        <p class="calc-k">4 人已知費用合計</p>
-        <p class="calc-v" id="calc-total">¥613,200</p>
-        <p class="calc-s" id="calc-sub">全員自備雪具 · 平均每人 ¥153,300</p>
+        <p class="calc-k">3 人合計，不含住宿機票</p>
+        <p class="calc-v" id="calc-total">¥410,100</p>
+        <p class="calc-s" id="calc-sub">全員自備雪具 · 平均每人 ¥136,700</p>
       </div>
     </div>
   </section>
 
-<section class="section wrap" id="drive">
+  <section class="section wrap" id="drive">
     <div class="section-head">
       <p class="kicker">SNOW DRIVING</p>
-      <h2>雪地自駕須知</h2>
+      <h2>租車與雪地自駕</h2>
     </div>
-    <div class="notes">
+    <article class="panel resort" id="car">
+      <div class="r-head">
+        <h3>Toyota Sienta 7 人座<span class="jp">シエンタ HV 同級車 · Nippon Rent-A-Car</span></h3>
+        <div class="tags"><span class="tag move">1/16 前訂才有早鳥價</span><span class="tag">2/8 前免費取消</span></div>
+      </div>
+      <div class="r-body">
+        <div>
+          <p>3 個人坐前兩排，第三排收起來放雪板和行李。雪板長的話，第二排放倒一個位子就能直放。</p>
+          <ul><li>Skyticket 不能指定 4WD，要指定請到 Nippon 官網訂同樣的時間</li><li>現場刷卡付款，預約時不用付錢</li></ul>
+        </div>
+        <dl class="facts">
+          <div><dt>取車</dt><dd>2/15 13:00，越後湯沢店</dd></div>
+          <div><dt>還車</dt><dd>2/22 11:00，長野駅東口店</dd></div>
+          <div><dt>總價</dt><dd class="num">¥95,700，加 4WD 和 NOC 險約 ¥110,330</dd></div>
+        </dl>
+      </div>
+      <div class="day-links">
+        <a class="map-btn" href="https://skyticket.jp/rentacar/plan/69387/?place=4&amp;return_place=4&amp;from=2027-2-15&amp;to=2027-2-22&amp;time=13-00&amp;return_time=11-00&amp;station_id=1933&amp;return_station_id=2021" target="_blank" rel="noopener">預約這台車（Skyticket）↗</a>
+        <a class="map-btn" href="https://www.nipponrentacar.co.jp/" target="_blank" rel="noopener">Nippon 官網，可選 4WD ↗</a>
+      </div>
+    </article>
+    <div class="notes" style="margin-top:28px">
       <div class="note">
         <h3>駕照文件（最重要）</h3>
         <ul>
@@ -810,12 +834,12 @@ footer a { word-break: break-word; }
         <p>每位會開車的人都要有自己的文件，文件不齊，租車行會直接拒租。</p>
       </div>
       <div class="note">
-        <h3>租車與過路費</h3>
+        <h3>訂車時確認</h3>
         <ul>
-          <li>4 人＋4 套雪板＋4 個大行李箱，要 <strong>SUV（RAV4、CX-5）或 7 人座 MPV</strong></li>
-          <li><strong>4WD ＋ スタッドレス</strong> 一定要選，訂車時寫在方案名稱裡</li>
-          <li>JEP 高速周遊券已停售，改租 <strong>ETC 卡</strong>直接付費</li>
-          <li>湯澤取車，還車地點與甩尾費以報價為準</li>
+          <li><strong>4WD</strong> 要另外指定，Nippon 收 ¥1,650/天</li>
+          <li><strong>雪胎</strong>在新潟、長野 12/1 到 3/31 是全車標配，不用加錢，訂車時請店家再確認一次</li>
+          <li><strong>ETC 卡</strong>先問店家能不能租。JEP 高速周遊券已停售</li>
+          <li>Nippon <strong>不提供雪板架和雪鏈</strong>，雪板要放車內</li>
         </ul>
       </div>
       <div class="note">
@@ -828,7 +852,7 @@ footer a { word-break: break-word; }
         <ul>
           <li>白馬段走<strong>國道 148 號</strong>。國交省建議大雪時裝冬季胎、攜帶鏈條</li>
           <li>長野縣曾在大雪時預告，白馬村岩岳入口到小谷村道の駅（縣界）一段可能封路</li>
-          <li>我沒有找到官方明文規定 148 號強制裝雪胎的期間，所以<strong>統一用 studless 最保險</strong></li>
+          <li>大雪時部分路段會要求加裝雪鏈，裝了雪胎也一樣。遇到就改天走或繞長野</li>
         </ul>
       </div>
     </div>
@@ -850,11 +874,11 @@ footer a { word-break: break-word; }
       <h2>出發前清單</h2>
     </div>
     <ul class="checklist panel" id="checks">
-      <li><label><input type="checkbox" id="ck-flight"><span>訂機票：2/15 抵達成田或羽田，2/22 離開，班次先查好</span></label></li>
-      <li><label><input type="checkbox" id="ck-shink"><span>2/15 東京到越後湯澤的上越新幹線；2/22 長野到東京的北陸新幹線</span></label></li>
+      <li><label><input type="checkbox" id="ck-flight"><span>訂機票：回程選 2/22 晚上的班次，或 2/23 再飛</span></label></li>
+      <li><label><input type="checkbox" id="ck-shink"><span>訂新幹線：2/15 上野到越後湯澤，2/22 長野到上野</span></label></li>
       <li><label><input type="checkbox" id="ck-license"><span>每位會開車的人備齊駕照文件（日文譯本或 IDP 原件）</span></label></li>
-      <li><label><input type="checkbox" id="ck-car"><span>預約湯澤站取車、長野站還車：4WD + スタッドレス、ETC 卡、免責險，並確認甩尾費</span></label></li>
-      <li><label><input type="checkbox" id="ck-stay"><span>確認湯澤民宿（2/15–2/18）的停車、除雪、雪具存放與總價；訂白馬住宿（2/18–2/22）</span></label></li>
+      <li><label><input type="checkbox" id="ck-car"><span>1/16 前訂車：Sienta 7 人座，湯澤取、長野還，指定 4WD</span></label></li>
+      <li><label><input type="checkbox" id="ck-stay"><span>住宿已訂好：問兩邊的停車位、除雪，以及雪具放哪裡</span></label></li>
       <li><label><input type="checkbox" id="ck-ticket"><span>網路預購纜車票（白馬 47、栂池有線上價）</span></label></li>
       <li><label><input type="checkbox" id="ck-gear"><span>確認誰自備雪具、誰要租借</span></label></li>
       <li><label><input type="checkbox" id="ck-buy"><span>自購排汗層、雪襪、防水手套、護目鏡</span></label></li>
@@ -869,7 +893,7 @@ footer a { word-break: break-word; }
 </main>
 
 <footer class="wrap">
-  <p>行程以 Gemini 產出的 ski_itinerary.md 為基礎調整。票價、營業時間會變動，出發前請再到官網確認。資料整理於 2026 年 11 月，v3 更新於 2026 年 12 月。</p>
+  <p>行程以 Gemini 產出的 ski_itinerary.md 為基礎調整。票價、營業時間會變動，出發前請再到官網確認。資料整理於 2026 年 11 月，v4 更新於 2026 年 12 月。</p>
   <ul>
     <li><a href="https://www.princehotels.co.jp/ski/kagura/winter/lift/" target="_blank" rel="noopener">神樂滑雪場 票價（西武王子）</a></li>
     <li><a href="https://niigata-kankou.or.jp/ski/10690" target="_blank" rel="noopener">岩原滑雪場（新潟縣觀光協會）</a> · <a href="https://niigata-kankou.or.jp/ski/10693" target="_blank" rel="noopener">石打丸山</a> · <a href="https://niigata-kankou.or.jp/ski/10681" target="_blank" rel="noopener">神樂</a></li>
@@ -878,6 +902,7 @@ footer a { word-break: break-word; }
     <li><a href="https://hakuba.com/?p=43029" target="_blank" rel="noopener">Hakuba 47 雪場資料</a> · <a href="https://www.tour.ne.jp/j_special/ski/90/" target="_blank" rel="noopener">栂池高原雪場資料</a></li>
     <li><a href="https://www.japan.travel/en/au/plan/expressway-passes" target="_blank" rel="noopener">日本高速公路周遊券現況（JEP 已停售）</a></li>
     <li><a href="https://jr-shinkansen.net/articles/fare-hokuriku/" target="_blank" rel="noopener">北陸新幹線票價</a></li>
+    <li><a href="https://skyticket.jp/rentacar/koushinetsu/niigata/echigoyuzawa_station/" target="_blank" rel="noopener">越後湯澤站租車價格（Skyticket）</a> · <a href="https://www.nipponrentacar.co.jp/service/oneway.html" target="_blank" rel="noopener">Nippon 甩尾費</a> · <a href="https://www.nipponrentacar.co.jp/car_price/option/studless-tire.html" target="_blank" rel="noopener">雪胎標配地區</a></li>
   </ul>
 </footer>
 
@@ -1005,7 +1030,7 @@ footer a { word-break: break-word; }
     d4: ['DAY 4 · 2/18', '石打丸山半天 → 白馬村，約 265 km，3–3.5 小時。'],
     d5: ['DAY 5 · 2/19', '白馬村 ↔ Hakuba 47，約 5 km，10 分。'],
     d6: ['DAY 6 · 2/20', '白馬村 ↔ 栂池高原，約 15–20 分。'],
-    d8: ['DAY 8 · 2/22', '白馬 → 長野站還車，約 60 km，約 1 小時。']
+    d8: ['DAY 8 · 2/22', '白馬 → 長野逛街、還車，約 60 km，約 1 小時。']
   };
   var DAY_SPOT = { d2: 'iwappara', d3: 'kagura', d4: 'ishiuchi', d5: 'hakuba47', d6: 'tsugaike' };
 
@@ -1208,7 +1233,7 @@ footer a { word-break: break-word; }
   }
 
   /* ---------- Calculator ---------- */
-  var BASE = 153300, RENT = 36000, PEOPLE = 4;
+  var BASE = 136700, RENT = 36000, PEOPLE = 3;
   var seg = document.getElementById('rent-seg'), totalEl = document.getElementById('calc-total'), subEl = document.getElementById('calc-sub');
   var shown = BASE * PEOPLE, tweenId = 0;
   function tween(to) {
