@@ -234,6 +234,24 @@ h1 .lat { font-family: var(--font-sign); font-weight: 600; color: var(--ice); le
   .tix-t tfoot td { display: block; background: none; padding: 0; margin: 0; }
 }
 
+/* How to buy for less */
+.save { margin-top: 16px; padding-top: 14px; border-top: 1px solid var(--line); }
+.save h4 { margin: 0 0 4px; font-size: 16px; }
+.save-lead, .save-sum { margin: 0; font-size: 13.5px; color: var(--muted); }
+.save-sum { margin-top: 6px; }
+.save-sum strong, .save-list strong { color: var(--ink); font-family: var(--font-sign); font-variant-numeric: tabular-nums; }
+.save-list { list-style: none; margin: 10px 0 12px; padding: 0; display: grid; gap: 0; }
+.save-list li { display: grid; grid-template-columns: 5.6em minmax(0, 1fr) auto; gap: 4px 14px; align-items: start; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 14px; }
+.save-list li:first-child { border-top: 1px solid var(--line); }
+.save-list b { font-weight: 600; }
+.save-list a { font-size: 13px; white-space: nowrap; color: var(--ice); text-decoration: none; border: 1px solid var(--line); border-radius: 6px; padding: 3px 9px; }
+.save-list a:hover { border-color: var(--ice); }
+@media (max-width: 680px) {
+  .save-list li { grid-template-columns: minmax(0, 1fr); }
+  .save-list b { font-size: 15px; }
+  .save-list a { justify-self: start; }
+}
+
 /* Sections */
 .section { padding-block: 40px; scroll-margin-top: calc(56px + env(safe-area-inset-top, 0px)); }
 .section-head { display: grid; gap: 6px; margin-bottom: 22px; }
@@ -773,7 +791,7 @@ footer a { word-break: break-word; }
       <table class="tix-t">
         <thead><tr><th scope="col">雪場</th><th scope="col">1 日券</th><th scope="col">半日、時數券</th><th scope="col">夜滑</th><th scope="col">我們買</th></tr></thead>
         <tbody>
-          <tr><th scope="row">岩原<small>D2 · 2/16 二</small></th><td><span class="l">1 日券</span><span><b>¥5,500</b><small>8:00–17:00</small></span></td><td><span class="l">半日、時數券</span><span><small>本季價格沒查到</small></span></td><td><span class="l">夜滑</span><span>有，到 3/27<small>夜滑券上季 ¥1,500</small></span></td><td class="buy"><span class="l">我們買</span><span>1 日券 <b>¥5,500</b></span></td></tr>
+          <tr><th scope="row">岩原<small>D2 · 2/16 二</small></th><td><span class="l">1 日券</span><span><b>¥5,500</b><small>8:00–17:00</small></span></td><td><span class="l">半日、時數券</span><span><small>本季價格沒查到</small></span></td><td><span class="l">夜滑</span><span>17:00–19:00，到 3/27<small>含夜滑的「1 日入場券＋」¥5,800</small></span></td><td class="buy"><span class="l">我們買</span><span>1 日券 <b>¥5,500</b></span></td></tr>
           <tr><th scope="row">神樂<small>D3 · 2/17 三</small></th><td><span class="l">1 日券</span><span><b>¥8,500</b><small>上季 ¥7,500</small></span></td><td><span class="l">半日、時數券</span><span>午前 <b>¥6,800</b><small>8:00–13:00</small>午後 <b>¥6,200</b><small>11:45–16:30</small></span></td><td><span class="l">夜滑</span><span>無</span></td><td class="buy"><span class="l">我們買</span><span>1 日券 <b>¥8,500</b></span></td></tr>
           <tr><th scope="row">石打丸山<small>D4 · 2/18 四</small></th><td><span class="l">1 日券</span><span><b>¥8,500</b><small>線上 ¥7,900，過閘起算 8.5 小時</small></span></td><td><span class="l">半日、時數券</span><span>4 小時券 <b>¥6,500</b></span></td><td><span class="l">夜滑</span><span>每天 16:00–20:00<small>夜滑券 ¥3,800，線上 ¥3,600</small></span></td><td class="buy"><span class="l">我們買</span><span>4 小時券 <b>¥6,500</b></span></td></tr>
           <tr><th scope="row">Hakuba 47<small>D5 · 2/19 五</small></th><td><span class="l">1 日券</span><span><b>¥10,000</b><small>含押金 ¥500。線上新購 ¥9,500，線上加值 ¥8,200</small></span></td><td><span class="l">半日、時數券</span><span>半日 <b>¥8,500</b><small>上午到 13:00，下午 12:00 起</small></span></td><td><span class="l">夜滑</span><span>五竜側有<small>時間和票價看官網</small></span></td><td class="buy"><span class="l">我們買</span><span>1 日券 <b>¥9,500</b><small>退押金後</small></span></td></tr>
@@ -782,11 +800,23 @@ footer a { word-break: break-word; }
         <tfoot><tr><td colspan="4">5 天每人合計<small>3 人共 ¥119,400</small></td><td class="buy"><b>¥39,800</b></td></tr></tfoot>
       </table>
       <ul class="tix-notes">
-        <li>石打丸山那天只滑到 13:00 就上路，買 4 小時券比 1 日券省 ¥2,000。線上的「國內居住者割」¥5,200 起，限住在日本的人。</li>
-        <li>Hakuba 47 和五竜共用一張票。¥500 押金還卡時退；線上加值 ¥8,200 要手上先有 IC 卡。</li>
+        <li>石打丸山那天只滑到 13:00 就上路，所以買 4 小時券，比 1 日券省 ¥2,000。</li>
+        <li>Hakuba 47 和五竜共用一張票，¥500 押金還卡時退。</li>
         <li>2/21 想加滑：Hakuba Valley 全山通票 1 日 ¥11,100、2 日 ¥21,800、3 日 ¥32,200。47 加栂池分開買是 ¥19,300，比 2 日通票便宜 ¥2,500。</li>
-        <li>買票前再看一次官網，各雪場的連結在下面每張卡片裡。</li>
       </ul>
+      <div class="save">
+        <h4>怎麼買最省</h4>
+        <p class="save-lead">早鳥票已經全部截止：栂池 11/30，石打丸山和 47 是 12/15，岩原 12/18。現在還買得到的優惠，全部用上每人省 ¥1,700。</p>
+        <ol class="save-list">
+          <li><b>岩原</b><span class="how">在售票處出示ハピスノ的優惠券，買含夜滑的「1 日入場券＋」，¥5,800 折成 <strong>¥5,300</strong>。比普通 1 日券還便宜 ¥200，一張券最多 5 人用。</span><a href="https://hapisnow.jp/snowresort/iwa-ppara/?info=coupon" target="_blank" rel="noopener">優惠券 ↗</a></li>
+          <li><b>神樂</b><span class="how">アソビュー的線上票最多折 ¥1,000，折滿是 <strong>¥7,500</strong>，折扣條件下單前在頁面上確認。另一條路是 Seibu Prince Global Rewards 會員價 ¥7,700。</span><a href="https://www.asoview.com/base/165591/" target="_blank" rel="noopener">アソビュー ↗</a></li>
+          <li><b>石打丸山</b><span class="how">4 小時券只有窗口價 <strong>¥6,500</strong>。線上的低價是「國內居住者割」，寫明限住在日本的人。</span></li>
+          <li><b>Hakuba 47</b><span class="how">官方線上買新卡 ¥9,500，比窗口便宜 ¥500，退押金後是 <strong>¥9,000</strong>。收到 QR 碼後到售票機取卡，只收 VISA 和 Mastercard。</span><a href="https://goryu47.com/en/online-liftpass.html" target="_blank" rel="noopener">官方線上購票 ↗</a></li>
+          <li><b>栂池高原</b><span class="how">沒有找到比窗口 <strong>¥9,800</strong> 便宜的買法。到白馬後問住宿有沒有代售住客優惠票。</span></li>
+        </ol>
+        <p class="save-sum">全部用上：5,300＋7,500＋6,500＋9,000＋9,800＝每人 <strong>¥38,100</strong>，3 人共省 ¥5,100。預算表仍用窗口價 ¥39,800。</p>
+        <p class="save-sum">2/21 如果再滑 47 或五竜：2/19 的 IC 卡先不要退，線上加值 1 日券 ¥8,200，比全山通票便宜 ¥2,900。</p>
+      </div>
     </div>
 
     <div class="pager" id="pg-resorts" data-unit="座">
@@ -815,7 +845,7 @@ footer a { word-break: break-word; }
           </div>
           <dl class="facts">
             <div><dt>1 日券</dt><dd class="num">¥5,500（8:00–17:00）</dd></div>
-            <div><dt>夜滑</dt><dd>有，本季到 3/27。上季 17:00–19:00，夜滑券 ¥1,500</dd></div>
+            <div><dt>夜滑</dt><dd>17:00–19:00，本季到 3/27。含夜滑的「1 日入場券＋」¥5,800</dd></div>
             <div><dt>交通</dt><dd>湯澤 IC 約 5 分，越後湯澤站約 10–12 分</dd></div>
           </dl>
         </div>
