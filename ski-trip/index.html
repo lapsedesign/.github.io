@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>湯澤白馬滑雪自駕</title>
-<meta name="claude:search" content="三人滑雪自駕行程頁：2/15 到 2/22 從越後湯澤取車、住湯澤與白馬、在長野還車。內容有每日時間表、可播放的路線動態地圖、五座雪場介紹、費用表與雪具租借計算器、雪地自駕須知和可勾選的出發前清單。可切換繁體與簡體。也可稱為滑雪旅行計畫、日本自駕行程表。">
+<meta name="claude:search" content="三人滑雪自駕行程頁：2/15 到 2/22 從越後湯澤取車、住湯澤與白馬、在長野還車。每日行程和五座雪場可以左右滑動換頁，配有雪場與沿途照片，點照片可放大瀏覽。另有可播放的路線動態地圖、吃喝玩建議、費用表與雪具租借計算器、雪地自駕須知和可勾選的出發前清單。可切換繁體與簡體。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="2/15 湯澤集合、2/22 長野解散的 8 天 7 夜滑雪自駕提案：湯澤 3 晚、白馬 4 晚，含路線動態地圖、雪場介紹與費用預估。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700&display=swap">
 <style>
-/* Layout: one 880px column. Sticky nav, snowy hero with trip spec, meet/split cards, animated route map, day timeline, resort cards + elevation chart, cost bars + calculator, driving rules, checklist, sources. */
+/* Layout: one 880px column. Sticky nav with scroll progress, photo hero with trip spec, day and resort pagers (native scroll-snap), photo lightbox, meet/split cards, animated route map, day timeline, resort cards + elevation chart, cost bars + calculator, driving rules, checklist, sources. */
 :root {
   --snow: #F2F5F8;
   --paper: #FFFFFF;
@@ -26,6 +26,9 @@
   --sea: #D4E1EE;
   --road: #B7C3D0;
   --flake: rgba(35, 86, 196, 0.22);
+  --photo-ink: #FFFFFF;
+  --photo-shade: rgba(9, 16, 26, 0.74);
+  --photo-accent: #BFD3FF;
   --font-body: "Noto Sans TC", "PingFang TC", "PingFang SC", "Microsoft JhengHei", "Microsoft YaHei", system-ui, sans-serif;
   --font-sign: "Barlow Condensed", "Arial Narrow", "Noto Sans TC", "PingFang TC", sans-serif;
   color-scheme: light;
@@ -105,6 +108,99 @@ h1 .lat { font-family: var(--font-sign); font-weight: 600; color: var(--ice); le
 .ridge { display: block; width: 100%; height: 56px; margin-top: 24px; }
 .ridge path { fill: none; stroke: var(--line); stroke-width: 1.5; }
 .ridge .snowcap { stroke: var(--ice); stroke-width: 2; }
+
+/* Photos */
+.ph { position: relative; margin: 0; border-radius: 10px; overflow: hidden; background: var(--land); aspect-ratio: var(--ar, 16/9); min-width: 0; }
+.ph-btn { display: block; width: 100%; height: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.ph img { display: block; width: 100%; height: 100%; object-fit: cover; transition: transform .7s cubic-bezier(.2,.7,.2,1); }
+.ph-btn:hover img, .ph-btn:focus-visible img { transform: scale(1.045); }
+.ph-btn:focus-visible { outline-offset: -3px; }
+.ph figcaption { position: absolute; inset: auto 0 0 0; padding: 26px 12px 8px; font-size: 13px; line-height: 1.4; color: var(--photo-ink); background: linear-gradient(transparent, var(--photo-shade)); pointer-events: none; }
+.ph-note { font-size: 12.5px; color: var(--muted); margin-top: 6px; }
+.mosaic { display: grid; gap: 6px; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); }
+.mosaic.n1 { grid-template-columns: minmax(0, 1fr); }
+.mosaic.n1 .ph { aspect-ratio: 21/9; }
+.mosaic.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.mosaic.n2 .ph { aspect-ratio: 4/3; }
+.mosaic.n3 .ph { aspect-ratio: 4/3; }
+.mosaic.n3 .ph:first-child { grid-row: span 2; aspect-ratio: auto; height: 100%; }
+.food { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+@media (max-width: 560px) {
+  .day-ph, .mosaic.n1 .ph { aspect-ratio: 16/9; }
+  .mosaic.n3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .mosaic.n3 .ph:first-child { grid-column: 1 / -1; grid-row: auto; aspect-ratio: 16/9; height: auto; }
+  .food { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Photo hero */
+.hero-band.has-photo { --flake: rgba(255, 255, 255, 0.75); isolation: isolate; background: #0C121A; color: var(--photo-ink); }
+.hero-photos { position: absolute; inset: 0; z-index: -2; will-change: transform; }
+.hero-photos img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; object-fit: cover; opacity: 0; transition: opacity 1.4s ease; }
+.hero-photos img.on { opacity: 1; animation: kenburns 14s ease-out both; }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+.hero-band.has-photo::after { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, rgba(9, 16, 26, 0.5), rgba(9, 16, 26, 0) 80%), linear-gradient(180deg, rgba(9, 16, 26, 0.68) 0%, rgba(9, 16, 26, 0.46) 48%, rgba(9, 16, 26, 0.82) 100%); }
+.has-photo h1, .has-photo .eyebrow, .has-photo .lede, .has-photo .hero-cap { text-shadow: 0 1px 3px rgba(9, 16, 26, 0.6); }
+.has-photo .hero { padding-block: 52px 18px; }
+.has-photo h1 .lat { color: var(--photo-accent); }
+.has-photo .eyebrow, .has-photo .lede { color: rgba(255, 255, 255, 0.88); }
+.has-photo .lede strong { color: var(--photo-ink); }
+.has-photo .badge { background: rgba(255, 255, 255, 0.2); color: var(--photo-ink); }
+.has-photo .spec { background: var(--paper); color: var(--ink); border: 0; border-radius: 10px; padding-inline: 16px; box-shadow: 0 14px 34px rgba(9, 16, 26, 0.3); }
+.hero-cap { font-size: 12px; color: rgba(255, 255, 255, 0.78); text-align: right; }
+
+/* Scroll progress */
+.progress { position: absolute; inset: auto 0 -1px 0; height: 2px; pointer-events: none; }
+.progress i { display: block; height: 100%; background: var(--ice); transform-origin: 0 50%; transform: scaleX(0); }
+
+/* Pagers: native sideways scroller, one snap child per day or resort */
+.pager { display: grid; gap: 12px; min-width: 0; scroll-margin-top: calc(var(--nav-h, 48px) + 6px + env(safe-area-inset-top, 0px)); }
+.pg-bar { display: flex; gap: 10px; align-items: center; min-width: 0; position: sticky; top: calc(var(--nav-h, 48px) + env(safe-area-inset-top, 0px)); z-index: 5; background: var(--snow); padding-block: 8px; }
+.pg-tabs { position: relative; display: flex; gap: 6px; flex: 1; min-width: 0; overflow-x: auto; scrollbar-width: none; }
+.pg-tabs::-webkit-scrollbar { display: none; }
+.pg-tab { flex: none; appearance: none; display: grid; justify-items: start; gap: 1px; padding: 6px 11px 7px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--muted); font-family: var(--font-body); line-height: 1.2; cursor: pointer; transition: background-color .25s, border-color .25s, color .25s; }
+.pg-tab b { font-family: var(--font-sign); font-weight: 700; font-size: 17px; letter-spacing: 0.02em; color: var(--ink); transition: color .25s; }
+.pg-tab span { font-size: 12px; white-space: nowrap; }
+.pg-tab:hover { border-color: var(--ice); }
+.pg-tab[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.pg-tab[aria-current="true"] b { color: var(--paper); }
+.pg-mode { flex: none; margin-left: auto; appearance: none; border: 1px solid var(--line); background: var(--paper); color: var(--ink); font: 500 13px/1 var(--font-body); padding: 9px 11px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+.pg-mode:hover { border-color: var(--ice); }
+.pager .pg-track { display: flex; align-items: flex-start; gap: 24px; margin: 0; overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; overscroll-behavior-x: contain; scrollbar-width: none; transition: height .45s cubic-bezier(.2,.7,.2,1); }
+.pager .pg-track::-webkit-scrollbar { display: none; }
+.pager .pg-slide { flex: 0 0 100%; min-width: 0; scroll-snap-align: start; scroll-snap-stop: always; }
+.pager.all .pg-track { display: grid; gap: 14px; overflow: visible; height: auto !important; scroll-snap-type: none; }
+.pager.all .days { gap: 0; }
+.pager.all .pg-tabs, .pager.all .pg-foot { display: none; }
+.pager:not(.all) .day { border-bottom: 0; padding-bottom: 6px; }
+.pg-foot { display: grid; grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); align-items: center; gap: 10px; padding-top: 12px; border-top: 1px solid var(--line); }
+.pg-prev, .pg-next { appearance: none; display: inline-flex; align-items: center; gap: 6px; max-width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--paper); color: var(--ice); font: 500 14px/1.4 var(--font-body); cursor: pointer; text-align: left; }
+.pg-prev { justify-self: start; }
+.pg-next { justify-self: end; text-align: right; }
+.pg-prev:hover, .pg-next:hover { border-color: var(--ice); }
+.pg-prev:disabled, .pg-next:disabled { opacity: 0.4; cursor: default; border-color: var(--line); }
+.pg-count { font-family: var(--font-sign); font-weight: 600; font-size: 16px; color: var(--muted); white-space: nowrap; }
+
+/* Lightbox */
+.lb { width: 100vw; height: 100vh; height: 100dvh; max-width: none; max-height: none; margin: 0; padding: 0; border: 0; background: transparent; color: var(--photo-ink); overflow: hidden; }
+.lb::backdrop { background: rgba(6, 10, 16, 0.93); }
+.lb figure { margin: 0; width: 100%; height: 100%; display: grid; grid-template-rows: minmax(0, 1fr) auto; justify-items: center; align-items: center; gap: 10px; padding: 56px 12px 18px; }
+.lb img { max-width: 100%; max-height: 100%; min-height: 0; object-fit: contain; border-radius: 6px; animation: lb-in .35s ease both; }
+@keyframes lb-in { from { opacity: 0; transform: scale(0.97); } }
+.lb figcaption { display: grid; gap: 2px; text-align: center; font-size: 14.5px; }
+.lb figcaption a { font-size: 12.5px; color: rgba(255, 255, 255, 0.75); }
+.lb-b { position: absolute; appearance: none; width: 44px; height: 44px; border: 1px solid rgba(255, 255, 255, 0.35); border-radius: 50%; background: rgba(6, 10, 16, 0.55); color: var(--photo-ink); font: 500 20px/1 var(--font-body); cursor: pointer; }
+.lb-b:hover { border-color: var(--photo-ink); }
+.lb-x { top: 8px; right: 12px; }
+.lb-prev { left: 12px; top: calc(50% - 22px); }
+.lb-next { right: 12px; top: calc(50% - 22px); }
+.lb-n { position: absolute; top: 19px; left: 16px; font-family: var(--font-sign); font-weight: 600; font-size: 17px; color: rgba(255, 255, 255, 0.8); }
+.lb :focus-visible { outline-color: var(--photo-ink); }
+
+/* Entrance: plays once when a block first scrolls into view; blocks are visible at rest */
+.rise { animation: rise .7s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+.credits { columns: 2; column-gap: 28px; font-size: 12px; }
+@media (max-width: 620px) { .credits { columns: 1; } }
 
 /* Sections */
 .section { padding-block: 40px; scroll-margin-top: calc(56px + env(safe-area-inset-top, 0px)); }
@@ -355,6 +451,8 @@ footer ul { margin: 0; padding-left: 1.2em; display: grid; gap: 2px; }
 footer a { word-break: break-word; }
 
 @media (prefers-reduced-motion: reduce) {
+  .rise, .hero-photos img.on, .lb img { animation: none !important; }
+  .ph img, .pg-track, .hero-photos img { transition: none !important; }
   #elev.grow .bar, .cost-bars.grow .fill, #map .pulse.on { animation: none; }
   .cb .fill { transition: none; }
 }
@@ -375,12 +473,14 @@ footer a { word-break: break-word; }
     </div>
     <button type="button" class="lang" id="lang-btn" aria-label="切換簡體或繁體中文">简体</button>
   </div>
+  <div class="progress" aria-hidden="true"><i id="progress"></i></div>
 </nav>
 
-<div class="hero-band">
+<div class="hero-band has-photo">
+  <div class="hero-photos" id="hero-photos" aria-hidden="true"><img class="on" src="img/hero-1.jpg" alt="" data-cap="白馬山谷全景 · 2021 年 2 月" fetchpriority="high" decoding="async"><img src="img/hero-2.jpg" alt="" data-cap="白馬八方尾根 · 2021 年 2 月" loading="lazy" decoding="async"></div>
   <canvas id="snow" aria-hidden="true"></canvas>
   <header class="hero wrap" id="top">
-    <div class="badges"><span class="badge">行程提案 v4</span><span class="eyebrow">2/15 湯澤集合 · 2/22 長野解散 · 3 人自駕</span></div>
+    <div class="badges"><span class="badge">行程提案 v5</span><span class="eyebrow">2/15 湯澤集合 · 2/22 長野解散 · 3 人自駕</span></div>
     <h1>越後湯澤・白馬<br>滑雪自駕 <span class="lat">8D7N</span></h1>
     <p class="lede">給 <strong>3 個人</strong>的深冬行程。2/15 從上野搭新幹線到越後湯澤取車，住民宿 3 晚，滑岩原、神樂、石打丸山。2/18 開往白馬住 4 晚，滑 Hakuba 47 與栂池。2/22 到長野逛街、還車，再搭新幹線回上野。</p>
     <dl class="spec">
@@ -389,10 +489,7 @@ footer a { word-break: break-word; }
       <div><dt>住宿</dt><dd>3+4<small>晚 湯澤／白馬</small></dd></div>
       <div><dt>每人預估</dt><dd class="num">¥132,800<small>不含住宿機票</small></dd></div>
     </dl>
-    <svg class="ridge" viewBox="0 0 880 56" preserveAspectRatio="none" aria-hidden="true">
-      <path d="M0 52 L70 40 L120 46 L190 22 L230 34 L280 14 L330 30 L380 26 L430 44 L500 36 L560 10 L600 24 L640 18 L700 38 L760 30 L820 44 L880 40"/>
-      <path class="snowcap" d="M262 20 L280 14 L298 22 M544 16 L560 10 L578 17"/>
-    </svg>
+    <p class="hero-cap">照片：<span id="hero-cap">白馬山谷全景 · 2021 年 2 月</span></p>
   </header>
 </div>
 
@@ -468,12 +565,18 @@ footer a { word-break: break-word; }
     <div class="section-head">
       <p class="kicker">ITINERARY</p>
       <h2>每日行程</h2>
-      <p class="sub">時間是建議值。2 月中旬日落約 17:20，長距離山路都排在天黑前開完。</p>
+      <p class="sub">時間是建議值。2 月中旬日落約 17:20，長距離山路都排在天黑前開完。左右滑動或點日期換天。</p>
     </div>
-    <ol class="days">
-      <li class="day move" id="day-1">
+<div class="pager" id="pg-days" data-unit="天">
+      <div class="pg-bar">
+        <div class="pg-tabs" aria-label="選擇第幾天"><button type="button" class="pg-tab" data-i="0" aria-current="true"><b>D1</b><span>2/15 一</span></button><button type="button" class="pg-tab" data-i="1"><b>D2</b><span>2/16 二</span></button><button type="button" class="pg-tab" data-i="2"><b>D3</b><span>2/17 三</span></button><button type="button" class="pg-tab" data-i="3"><b>D4</b><span>2/18 四</span></button><button type="button" class="pg-tab" data-i="4"><b>D5</b><span>2/19 五</span></button><button type="button" class="pg-tab" data-i="5"><b>D6</b><span>2/20 六</span></button><button type="button" class="pg-tab" data-i="6"><b>D7</b><span>2/21 日</span></button><button type="button" class="pg-tab" data-i="7"><b>D8</b><span>2/22 一</span></button></div>
+        <button type="button" class="pg-mode" aria-pressed="false">全部展開</button>
+      </div>
+    <ol class="days pg-track">
+      <li class="day move pg-slide" id="day-1" data-t="D1 集合取車">
         <div class="day-rail"><span class="day-k">DAY</span><span class="day-n">1</span><span class="day-date">2/15<small>一</small></span></div>
         <div class="day-body">
+          <figure class="ph day-ph" style="--ar:21/9"><button type="button" class="ph-btn" data-lb data-by="Abasaa" data-lic="Public domain" data-src="https://commons.wikimedia.org/wiki/File:Echigo-Yuzawa_Station_on_30_December_2017.JPG" aria-label="放大照片：雪中的越後湯澤站 · 2017 年 12 月"><img src="img/d1.jpg" alt="雪中的越後湯澤站 · 2017 年 12 月" width="1280" height="960" fetchpriority="high" decoding="async"></button><figcaption><span class="ph-cap">雪中的越後湯澤站 · 2017 年 12 月</span></figcaption></figure>
           <div class="tags"><span class="tag move">移動日</span><span class="tag">住 南魚沼大澤（民宿）</span></div>
           <h3>上野 → 越後湯澤 → 民宿</h3>
           <ol class="sched">
@@ -486,7 +589,7 @@ footer a { word-break: break-word; }
         </div>
       </li>
 
-      <li class="day" id="day-2">
+      <li class="day pg-slide" id="day-2" data-t="D2 岩原">
         <div class="day-rail"><span class="day-k">DAY</span><span class="day-n">2</span><span class="day-date">2/16<small>二</small></span></div>
         <div class="day-body">
           <div class="tags"><span class="tag ski">滑雪 1／5</span><span class="tag">湯澤</span><span class="tag">住 南魚沼大澤</span></div>
@@ -503,7 +606,7 @@ footer a { word-break: break-word; }
         </div>
       </li>
 
-      <li class="day" id="day-3">
+      <li class="day pg-slide" id="day-3" data-t="D3 神樂">
         <div class="day-rail"><span class="day-k">DAY</span><span class="day-n">3</span><span class="day-date">2/17<small>三</small></span></div>
         <div class="day-body">
           <div class="tags"><span class="tag ski">滑雪 2／5</span><span class="tag">湯澤</span><span class="tag">住 南魚沼大澤</span><span class="tag">只排一天</span></div>
@@ -521,7 +624,7 @@ footer a { word-break: break-word; }
         </div>
       </li>
 
-      <li class="day move" id="day-4">
+      <li class="day move pg-slide" id="day-4" data-t="D4 石打丸山 → 白馬">
         <div class="day-rail"><span class="day-k">DAY</span><span class="day-n">4</span><span class="day-date">2/18<small>四</small></span></div>
         <div class="day-body">
           <div class="tags"><span class="tag ski">滑雪 3／5 · 半天</span><span class="tag move">移動 約 265 km</span><span class="tag">住 白馬 みそら野（飯店）</span></div>
@@ -539,7 +642,7 @@ footer a { word-break: break-word; }
         </div>
       </li>
 
-      <li class="day" id="day-5">
+      <li class="day pg-slide" id="day-5" data-t="D5 Hakuba 47">
         <div class="day-rail"><span class="day-k">DAY</span><span class="day-n">5</span><span class="day-date">2/19<small>五</small></span></div>
         <div class="day-body">
           <div class="tags"><span class="tag ski">滑雪 4／5</span><span class="tag">白馬</span><span class="tag">住 白馬 みそら野（飯店）</span></div>
@@ -555,7 +658,7 @@ footer a { word-break: break-word; }
         </div>
       </li>
 
-      <li class="day" id="day-6">
+      <li class="day pg-slide" id="day-6" data-t="D6 栂池">
         <div class="day-rail"><span class="day-k">DAY</span><span class="day-n">6</span><span class="day-date">2/20<small>六</small></span></div>
         <div class="day-body">
           <div class="tags"><span class="tag ski">滑雪 5／5</span><span class="tag">白馬</span><span class="tag">住 白馬 みそら野（Pension）</span></div>
@@ -572,9 +675,10 @@ footer a { word-break: break-word; }
         </div>
       </li>
 
-      <li class="day" id="day-7">
+      <li class="day pg-slide" id="day-7" data-t="D7 自由日">
         <div class="day-rail"><span class="day-k">DAY</span><span class="day-n">7</span><span class="day-date">2/21<small>日</small></span></div>
         <div class="day-body">
+          <figure class="ph day-ph" style="--ar:21/9"><button type="button" class="ph-btn" data-lb data-by="Ski Mania" data-lic="Public domain" data-src="https://commons.wikimedia.org/wiki/File:Hakuba_Iwatake_Snow_Field.JPG" aria-label="放大照片：從白馬岩岳望白馬岳 · 2015 年 2 月"><img src="img/d7.jpg" alt="從白馬岩岳望白馬岳 · 2015 年 2 月" width="1280" height="960" loading="lazy" decoding="async"></button><figcaption><span class="ph-cap">從白馬岩岳望白馬岳 · 2015 年 2 月</span></figcaption></figure>
           <div class="tags"><span class="tag">自選</span><span class="tag">白馬</span><span class="tag">住 白馬 みそら野（Pension）</span></div>
           <h3>自由日</h3>
           <ol class="sched">
@@ -585,9 +689,10 @@ footer a { word-break: break-word; }
         </div>
       </li>
 
-      <li class="day move" id="day-8">
+      <li class="day move pg-slide" id="day-8" data-t="D8 長野還車">
         <div class="day-rail"><span class="day-k">DAY</span><span class="day-n">8</span><span class="day-date">2/22<small>一</small></span></div>
         <div class="day-body">
+          <figure class="ph day-ph" style="--ar:21/9"><button type="button" class="ph-btn" data-lb data-by="Mti" data-lic="CC BY-SA 3.0" data-src="https://commons.wikimedia.org/wiki/File:Zenkoji_in_2014-2-25_No,1.JPG" aria-label="放大照片：雪中的善光寺 · 2014 年 2 月"><img src="img/d8.jpg" alt="雪中的善光寺 · 2014 年 2 月" width="1280" height="853" loading="lazy" decoding="async"></button><figcaption><span class="ph-cap">雪中的善光寺 · 2014 年 2 月</span></figcaption></figure>
           <div class="tags"><span class="tag move">還車 · 解散</span><span class="tag move">移動 約 60 km</span></div>
           <h3>白馬 → 長野逛街、還車 → 上野</h3>
           <ol class="sched">
@@ -604,13 +709,19 @@ footer a { word-break: break-word; }
         </div>
       </li>
     </ol>
+      <div class="pg-foot">
+        <button type="button" class="pg-prev"><span aria-hidden="true">←</span> <span class="pg-prev-t">上一天</span></button>
+        <span class="pg-count num" aria-live="polite">1 / 8</span>
+        <button type="button" class="pg-next"><span class="pg-next-t">下一天</span> <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
   </section>
 
 <section class="section wrap" id="resorts">
     <div class="section-head">
       <p class="kicker">SKI RESORTS</p>
       <h2>5 座雪場介紹</h2>
-      <p class="sub">數字取自雪場與觀光協會公開資料，不同來源略有差異。票價為成人 1 日券窗口價，2026-27 季未公布的先用 2025-26 季價格。</p>
+      <p class="sub">數字取自雪場與觀光協會公開資料，不同來源略有差異。票價為成人 1 日券窗口價，2026-27 季未公布的先用 2025-26 季價格。左右滑動換雪場，點照片可放大。</p>
     </div>
     <div class="panel chart-panel">
       <div class="chart-title"><h3>雪場標高與落差</h3><span>長條＝山腳到山頂（m），點長條看細節</span></div>
@@ -618,12 +729,18 @@ footer a { word-break: break-word; }
       <div class="tip" id="tip" hidden></div>
     </div>
 
-    <div class="resorts">
-      <article class="panel resort" id="r-iwappara">
+    <div class="pager" id="pg-resorts" data-unit="座">
+      <div class="pg-bar">
+        <div class="pg-tabs" aria-label="選擇雪場"><button type="button" class="pg-tab" data-i="0" aria-current="true"><b>岩原</b><span>D2</span></button><button type="button" class="pg-tab" data-i="1"><b>神樂</b><span>D3</span></button><button type="button" class="pg-tab" data-i="2"><b>石打丸山</b><span>D4</span></button><button type="button" class="pg-tab" data-i="3"><b>Hakuba 47</b><span>D5</span></button><button type="button" class="pg-tab" data-i="4"><b>栂池高原</b><span>D6</span></button></div>
+        <button type="button" class="pg-mode" aria-pressed="false">全部展開</button>
+      </div>
+    <div class="resorts pg-track">
+      <article class="panel resort pg-slide" id="r-iwappara" data-t="岩原">
         <div class="r-head">
           <h3>岩原滑雪場<span class="jp">岩原スキー場 · Iwappara · 新潟縣湯澤町</span></h3>
           <div class="tags"><span class="tag ski">Day 2</span><span class="tag">新手到中級</span></div>
         </div>
+        <div class="mosaic n1"><figure class="ph" style="--ar:16/9"><button type="button" class="ph-btn" data-lb data-by="Famifamifami" data-lic="Public domain" data-src="https://commons.wikimedia.org/wiki/File:Iwappara.jpg" aria-label="放大照片：岩原滑雪場 · 2004 年 2 月"><img src="img/iwappara-1.jpg" alt="岩原滑雪場 · 2004 年 2 月" width="1280" height="960" loading="lazy" decoding="async"></button><figcaption><span class="ph-cap">岩原滑雪場 · 2004 年 2 月</span></figcaption></figure></div>
         <dl class="stats">
           <div><dt>山頂</dt><dd>985<small>m</small></dd></div>
           <div><dt>山腳</dt><dd>400<small>m</small></dd></div>
@@ -648,11 +765,12 @@ footer a { word-break: break-word; }
         </div>
       </article>
 
-      <article class="panel resort" id="r-kagura">
+      <article class="panel resort pg-slide" id="r-kagura" data-t="神樂">
         <div class="r-head">
           <h3>神樂滑雪場<span class="jp">かぐらスキー場 · Kagura · 新潟縣湯澤町</span></h3>
           <div class="tags"><span class="tag ski">Day 3</span><span class="tag">中級到上級</span><span class="tag">粉雪</span></div>
         </div>
+        <div class="mosaic n3"><figure class="ph" style="--ar:16/9"><button type="button" class="ph-btn" data-lb data-by="senngokujidai4434" data-lic="CC BY 2.0" data-src="https://commons.wikimedia.org/wiki/File:Kagura_Ski_Resort_(41113004182).jpg" aria-label="放大照片：神樂滑雪場 · 2018 年 3 月"><img src="img/kagura-1.jpg" alt="神樂滑雪場 · 2018 年 3 月" width="1280" height="853" loading="lazy" decoding="async"></button><figcaption><span class="ph-cap">神樂滑雪場 · 2018 年 3 月</span></figcaption></figure><figure class="ph" style="--ar:4/3"><button type="button" class="ph-btn" data-lb data-by="senngokujidai4434" data-lic="CC BY 2.0" data-src="https://commons.wikimedia.org/wiki/File:Chairlifts,_Kagura_Ski_Resort,_Yuzawa,_Niigata_-_Mar_31,_2018.jpg" aria-label="放大照片：神樂的吊椅 · 2018 年 3 月"><img src="img/kagura-2.jpg" alt="神樂的吊椅 · 2018 年 3 月" width="1280" height="853" loading="lazy" decoding="async"></button><figcaption><span class="ph-cap">神樂的吊椅 · 2018 年 3 月</span></figcaption></figure><figure class="ph" style="--ar:4/3"><button type="button" class="ph-btn" data-lb data-by="フジサキケンジ" data-lic="CC BY-SA 3.0" data-src="https://commons.wikimedia.org/wiki/File:KassaDamWinter.jpg" aria-label="放大照片：從神樂全景雪道俯瞰 Kassa 水壩 · 2014 年 1 月"><img src="img/kagura-3.jpg" alt="從神樂全景雪道俯瞰 Kassa 水壩 · 2014 年 1 月" width="1280" height="960" loading="lazy" decoding="async"></button><figcaption><span class="ph-cap">從神樂全景雪道俯瞰 Kassa 水壩 · 2014 年 1 月</span></figcaption></figure></div>
         <dl class="stats">
           <div><dt>山頂</dt><dd>1,845<small>m</small></dd></div>
           <div><dt>山腳</dt><dd>620<small>m</small></dd></div>
@@ -677,11 +795,12 @@ footer a { word-break: break-word; }
         </div>
       </article>
 
-      <article class="panel resort" id="r-ishiuchi">
+      <article class="panel resort pg-slide" id="r-ishiuchi" data-t="石打丸山">
         <div class="r-head">
           <h3>石打丸山滑雪場<span class="jp">石打丸山スキー場 · Ishiuchi Maruyama · 新潟縣南魚沼市</span></h3>
           <div class="tags"><span class="tag ski">Day 4 半天</span><span class="tag">全程度</span></div>
         </div>
+        <div class="mosaic n1"><figure class="ph" style="--ar:16/9"><button type="button" class="ph-btn" data-lb data-by="Syced" data-lic="CC0" data-src="https://commons.wikimedia.org/wiki/File:Landscapes_seen_from_Ishiuchi_skiing_resort.jpg" aria-label="放大照片：石打丸山滑雪場望出去的景色 · 2020 年 3 月"><img src="img/ishiuchi-1.jpg" alt="石打丸山滑雪場望出去的景色 · 2020 年 3 月" width="1280" height="964" loading="lazy" decoding="async"></button><figcaption><span class="ph-cap">石打丸山滑雪場望出去的景色 · 2020 年 3 月</span></figcaption></figure></div>
         <dl class="stats">
           <div><dt>山頂</dt><dd>920<small>m</small></dd></div>
           <div><dt>山腳</dt><dd>256<small>m</small></dd></div>
@@ -706,11 +825,12 @@ footer a { word-break: break-word; }
         </div>
       </article>
 
-      <article class="panel resort" id="r-hakuba47">
+      <article class="panel resort pg-slide" id="r-hakuba47" data-t="Hakuba 47">
         <div class="r-head">
           <h3>Hakuba 47 冬季運動公園<span class="jp">Hakuba47 Winter Sports Park · 長野縣白馬村</span></h3>
           <div class="tags"><span class="tag ski">Day 5</span><span class="tag">中級到上級</span><span class="tag">地形公園</span></div>
         </div>
+        <div class="mosaic n1"><figure class="ph" style="--ar:16/9"><button type="button" class="ph-btn" data-lb data-by="苗場山" data-lic="CC BY-SA 3.0" data-src="https://commons.wikimedia.org/wiki/File:HAKUBA47R.jpg" aria-label="放大照片：Hakuba 47 Route 1 雪道 · 2013 年 3 月"><img src="img/hakuba47-1.jpg" alt="Hakuba 47 Route 1 雪道 · 2013 年 3 月" width="1280" height="960" loading="lazy" decoding="async"></button><figcaption><span class="ph-cap">Hakuba 47 Route 1 雪道 · 2013 年 3 月</span></figcaption></figure></div>
         <dl class="stats">
           <div><dt>山頂</dt><dd>1,614<small>m</small></dd></div>
           <div><dt>山腳</dt><dd>820<small>m</small></dd></div>
@@ -734,11 +854,12 @@ footer a { word-break: break-word; }
         </div>
       </article>
 
-      <article class="panel resort" id="r-tsugaike">
+      <article class="panel resort pg-slide" id="r-tsugaike" data-t="栂池高原">
         <div class="r-head">
           <h3>栂池高原滑雪場<span class="jp">つがいけマウンテンリゾート · Tsugaike · 長野縣小谷村</span></h3>
           <div class="tags"><span class="tag ski">Day 6</span><span class="tag">新手到中級</span></div>
         </div>
+        <div class="mosaic n2"><figure class="ph" style="--ar:16/9"><button type="button" class="ph-btn" data-lb data-by="Σ64" data-lic="CC BY 3.0" data-src="https://commons.wikimedia.org/wiki/File:Tsugaike-Kogen_Ski_resort_01.jpg" aria-label="放大照片：栂池高原滑雪場 · 2011 年 2 月"><img src="img/tsugaike-1.jpg" alt="栂池高原滑雪場 · 2011 年 2 月" width="1280" height="853" loading="lazy" decoding="async"></button><figcaption><span class="ph-cap">栂池高原滑雪場 · 2011 年 2 月</span></figcaption></figure><figure class="ph" style="--ar:4/3"><button type="button" class="ph-btn" data-lb data-by="Σ64" data-lic="CC BY 3.0" data-src="https://commons.wikimedia.org/wiki/File:Tsugaike-Kogen_Ski_resort_02.jpg" aria-label="放大照片：栂池高原的寬雪道 · 2011 年 2 月"><img src="img/tsugaike-2.jpg" alt="栂池高原的寬雪道 · 2011 年 2 月" width="1280" height="853" loading="lazy" decoding="async"></button><figcaption><span class="ph-cap">栂池高原的寬雪道 · 2011 年 2 月</span></figcaption></figure></div>
         <dl class="stats">
           <div><dt>山頂</dt><dd>1,704<small>m</small></dd></div>
           <div><dt>山腳</dt><dd>800<small>m</small></dd></div>
@@ -761,6 +882,12 @@ footer a { word-break: break-word; }
           <a class="map-btn" href="https://hakubavalley.com/en/" target="_blank" rel="noopener">Hakuba Valley 官網 ↗</a>
         </div>
       </article>
+    </div>
+      <div class="pg-foot">
+        <button type="button" class="pg-prev"><span aria-hidden="true">←</span> <span class="pg-prev-t">上一座</span></button>
+        <span class="pg-count num" aria-live="polite">1 / 5</span>
+        <button type="button" class="pg-next"><span class="pg-next-t">下一座</span> <span aria-hidden="true">→</span></button>
+      </div>
     </div>
   </section>
 
@@ -951,8 +1078,16 @@ footer a { word-break: break-word; }
 
 </main>
 
+<dialog class="lb" id="lb" aria-label="照片瀏覽">
+  <figure><img id="lb-img" alt=""><figcaption><span id="lb-cap"></span><a id="lb-by" target="_blank" rel="noopener"></a></figcaption></figure>
+  <button type="button" class="lb-b lb-x" id="lb-x" aria-label="關閉">×</button>
+  <button type="button" class="lb-b lb-prev" id="lb-prev" aria-label="上一張">←</button>
+  <button type="button" class="lb-b lb-next" id="lb-next" aria-label="下一張">→</button>
+  <span class="lb-n num" id="lb-n"></span>
+</dialog>
+
 <footer class="wrap">
-  <p>行程以 Gemini 產出的 ski_itinerary.md 為基礎調整。票價、營業時間會變動，出發前請再到官網確認。資料整理於 2026 年 11 月，v4 更新於 2026 年 12 月。</p>
+  <p>行程以 Gemini 產出的 ski_itinerary.md 為基礎調整。票價、營業時間會變動，出發前請再到官網確認。資料整理於 2026 年 11 月，v5 更新於 2026 年 12 月。</p>
   <ul>
     <li><a href="https://www.princehotels.co.jp/ski/kagura/winter/lift/" target="_blank" rel="noopener">神樂滑雪場 票價（西武王子）</a></li>
     <li><a href="https://niigata-kankou.or.jp/ski/10690" target="_blank" rel="noopener">岩原滑雪場（新潟縣觀光協會）</a> · <a href="https://niigata-kankou.or.jp/ski/10693" target="_blank" rel="noopener">石打丸山</a> · <a href="https://niigata-kankou.or.jp/ski/10681" target="_blank" rel="noopener">神樂</a></li>
@@ -966,6 +1101,8 @@ footer a { word-break: break-word; }
     <li><a href="https://www.alpen-group.jp/store/sportsdepo_alpen/shop_search/detail.php?shopid=7507" target="_blank" rel="noopener">Sport Depot 長野店</a> · <a href="https://www.mlit.go.jp/kankocho/tax-free/page01_000001_00021.html" target="_blank" rel="noopener">免稅新制（觀光廳）</a></li>
     <li><a href="https://ninjintei.net/" target="_blank" rel="noopener">人參亭</a> · <a href="https://www.instagram.com/tominaga__soba/" target="_blank" rel="noopener">そば処 富永</a> · <a href="https://www.instagram.com/hakuba_shokudou/" target="_blank" rel="noopener">白馬食堂</a> · <a href="https://hakubahospitalitygroup.com/winter/restaurants/tori-co/" target="_blank" rel="noopener">Tori Co.</a> · <a href="https://www.tablecheck.com/en/izakaya-hie/reserve" target="_blank" rel="noopener">Izakaya Hie 訂位</a></li>
   </ul>
+  <p id="credits">照片共 13 張，來自 Wikimedia Commons，依各自授權使用，經裁切與縮小。點作品名稱可看原圖與授權。</p>
+  <ul class="credits"><li><a href="https://commons.wikimedia.org/wiki/File:Echigo-Yuzawa_Station_on_30_December_2017.JPG" target="_blank" rel="noopener">雪中的越後湯澤站 · 2017 年 12 月</a>，Abasaa，Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Hakuba_Iwatake_Snow_Field.JPG" target="_blank" rel="noopener">從白馬岩岳望白馬岳 · 2015 年 2 月</a>，Ski Mania，Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Zenkoji_in_2014-2-25_No,1.JPG" target="_blank" rel="noopener">雪中的善光寺 · 2014 年 2 月</a>，Mti，CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:HAKUBA47R.jpg" target="_blank" rel="noopener">Hakuba 47 Route 1 雪道 · 2013 年 3 月</a>，苗場山，CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Hakuba_panorama_(51846678325).jpg" target="_blank" rel="noopener">白馬山谷全景 · 2021 年 2 月</a>，Raita Futo from Tokyo, Japan，CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Hakuba_Happo-One_Snow_Resort_(51846678465).jpg" target="_blank" rel="noopener">白馬八方尾根 · 2021 年 2 月</a>，Raita Futo from Tokyo, Japan，CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Landscapes_seen_from_Ishiuchi_skiing_resort.jpg" target="_blank" rel="noopener">石打丸山滑雪場望出去的景色 · 2020 年 3 月</a>，Syced，CC0</li><li><a href="https://commons.wikimedia.org/wiki/File:Iwappara.jpg" target="_blank" rel="noopener">岩原滑雪場 · 2004 年 2 月</a>，Famifamifami，Public domain</li><li><a href="https://commons.wikimedia.org/wiki/File:Kagura_Ski_Resort_(41113004182).jpg" target="_blank" rel="noopener">神樂滑雪場 · 2018 年 3 月</a>，senngokujidai4434，CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Chairlifts,_Kagura_Ski_Resort,_Yuzawa,_Niigata_-_Mar_31,_2018.jpg" target="_blank" rel="noopener">神樂的吊椅 · 2018 年 3 月</a>，senngokujidai4434，CC BY 2.0</li><li><a href="https://commons.wikimedia.org/wiki/File:KassaDamWinter.jpg" target="_blank" rel="noopener">從神樂全景雪道俯瞰 Kassa 水壩 · 2014 年 1 月</a>，フジサキケンジ，CC BY-SA 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Tsugaike-Kogen_Ski_resort_01.jpg" target="_blank" rel="noopener">栂池高原滑雪場 · 2011 年 2 月</a>，Σ64，CC BY 3.0</li><li><a href="https://commons.wikimedia.org/wiki/File:Tsugaike-Kogen_Ski_resort_02.jpg" target="_blank" rel="noopener">栂池高原的寬雪道 · 2011 年 2 月</a>，Σ64，CC BY 3.0</li></ul>
 </footer>
 
 <script>
@@ -1039,7 +1176,7 @@ footer a { word-break: break-word; }
   (function snow() {
     var c = document.getElementById('snow'); if (!c || !c.getContext) return;
     var ctx = c.getContext('2d'), flakes = [], W = 0, H = 0, dpr = Math.min(window.devicePixelRatio || 1, 2), raf = null;
-    function color() { return getComputedStyle(document.documentElement).getPropertyValue('--flake').trim() || 'rgba(35,86,196,.2)'; }
+    function color() { return getComputedStyle(c).getPropertyValue('--flake').trim() || 'rgba(35,86,196,.2)'; }
     function size() {
       var r = c.getBoundingClientRect(); W = r.width; H = r.height;
       c.width = W * dpr; c.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1224,10 +1361,176 @@ footer a { word-break: break-word; }
     mo.observe(map);
   }
 
-  function gotoResort(id) {
-    var t = document.getElementById('r-' + id);
-    if (t) t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  /* ---------- Pagers (days, resorts): native scroll-snap with tabs, arrows and a show-all mode ---------- */
+  var pagers = {};
+  function makePager(root) {
+    var track = root.querySelector('.pg-track');
+    var slides = Array.prototype.slice.call(track.children);
+    var tabsBox = root.querySelector('.pg-tabs');
+    var tabs = Array.prototype.slice.call(tabsBox.querySelectorAll('.pg-tab'));
+    var prev = root.querySelector('.pg-prev'), next = root.querySelector('.pg-next');
+    var prevT = root.querySelector('.pg-prev-t'), nextT = root.querySelector('.pg-next-t');
+    var prevD = prevT.textContent, nextD = nextT.textContent;
+    var count = root.querySelector('.pg-count'), mode = root.querySelector('.pg-mode');
+    var key = 'ski-trip-' + root.id + '-all', idx = 0, ticking = false, lock = false, lockTm = null;
+    function isAll() { return root.classList.contains('all'); }
+    function left(i) { return slides[i].offsetLeft - slides[0].offsetLeft; }
+    function fit() { if (!isAll()) track.style.height = slides[idx].offsetHeight + 'px'; }
+    function paint() {
+      tabs.forEach(function (t, i) { if (i === idx) t.setAttribute('aria-current', 'true'); else t.removeAttribute('aria-current'); });
+      var t = tabs[idx];
+      tabsBox.scrollTo({ left: t.offsetLeft - (tabsBox.clientWidth - t.offsetWidth) / 2, behavior: reduce ? 'auto' : 'smooth' });
+      prev.disabled = idx === 0; next.disabled = idx === slides.length - 1;
+      prevT.textContent = idx > 0 ? slides[idx - 1].getAttribute('data-t') : prevD;
+      nextT.textContent = idx < slides.length - 1 ? slides[idx + 1].getAttribute('data-t') : nextD;
+      count.textContent = (idx + 1) + ' / ' + slides.length;
+      applyLang(prev); applyLang(next);
+      fit();
+    }
+    function go(i, o) {
+      o = o || {};
+      i = Math.max(0, Math.min(slides.length - 1, i));
+      var smooth = !reduce && !o.jump;
+      if (isAll()) { slides[i].scrollIntoView({ behavior: smooth ? 'smooth' : 'auto', block: 'start' }); return; }
+      idx = i; paint();
+      lock = true; clearTimeout(lockTm); lockTm = setTimeout(function () { lock = false; }, 900);
+      track.scrollTo({ left: left(i), behavior: smooth ? 'smooth' : 'auto' });
+      if (o.top && (o.top === 'always' || root.getBoundingClientRect().top < 0)) root.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+    }
+    function setAll(on, save) {
+      root.classList.toggle('all', on);
+      mode.setAttribute('aria-pressed', String(on));
+      mode.textContent = on ? '逐一翻頁' : '全部展開'; applyLang(mode);
+      if (on) track.style.height = '';
+      else { track.scrollTo({ left: left(idx), behavior: 'auto' }); paint(); }
+      if (save) { try { localStorage.setItem(key, on ? '1' : '0'); } catch (e) {} }
+    }
+    track.addEventListener('scroll', function () {
+      if (isAll() || ticking) return;
+      ticking = true;
+      requestAnimationFrame(function () {
+        ticking = false;
+        if (track.scrollTop) track.scrollTop = 0;
+        if (lock) { if (Math.abs(track.scrollLeft - left(idx)) < 2) lock = false; return; }
+        var x = track.scrollLeft, best = 0, bd = Infinity;
+        slides.forEach(function (s, i) { var d = Math.abs(left(i) - x); if (d < bd) { bd = d; best = i; } });
+        if (best !== idx) { idx = best; paint(); }
+      });
+    }, { passive: true });
+    tabs.forEach(function (t, i) { t.addEventListener('click', function () { go(i); }); });
+    prev.addEventListener('click', function () { go(idx - 1, { top: true }); });
+    next.addEventListener('click', function () { go(idx + 1, { top: true }); });
+    mode.addEventListener('click', function () {
+      var on = !isAll(); setAll(on, true);
+      (on ? slides[idx] : root).scrollIntoView({ behavior: 'auto', block: 'start' });
+    });
+    root.addEventListener('keydown', function (e) {
+      if (isAll() || e.altKey || e.ctrlKey || e.metaKey) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+    });
+    if ('ResizeObserver' in window) {
+      var ro = new ResizeObserver(function () {
+        if (isAll()) return;
+        fit();
+        if (!lock && Math.abs(track.scrollLeft - left(idx)) > 1) track.scrollTo({ left: left(idx), behavior: 'auto' });
+      });
+      slides.forEach(function (s) { ro.observe(s); }); ro.observe(track);
+    }
+    var saved = null; try { saved = localStorage.getItem(key); } catch (e) {}
+    if (saved === '1') setAll(true, false); else paint();
+    return { root: root, go: go, isAll: isAll, index: function () { return idx; }, indexOf: function (n) { return slides.indexOf(n); } };
   }
+  (function () {
+    var nav = document.querySelector('.nav');
+    function navH() { document.documentElement.style.setProperty('--nav-h', nav.offsetHeight + 'px'); }
+    navH(); window.addEventListener('resize', navH);
+    Array.prototype.forEach.call(document.querySelectorAll('.pager'), function (p) { pagers[p.id] = makePager(p); });
+  })();
+
+  function gotoResort(id) {
+    var t = document.getElementById('r-' + id); if (!t) return;
+    var pg = pagers['pg-resorts'];
+    if (pg && !pg.isAll()) { pg.go(pg.indexOf(t), { jump: true, top: 'always' }); return; }
+    t.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  }
+
+  /* ---------- Hero photos: crossfade, slow zoom, light parallax ---------- */
+  (function heroShow() {
+    var box = document.getElementById('hero-photos'); if (!box) return;
+    var imgs = box.querySelectorAll('img'), cap = document.getElementById('hero-cap'), i = 0, tm = null;
+    function show(n) {
+      imgs[i].classList.remove('on'); i = n; imgs[i].classList.add('on');
+      cap.textContent = imgs[i].getAttribute('data-cap'); applyLang(cap.parentNode);
+    }
+    function start() {
+      if (tm || reduce || imgs.length < 2) return;
+      tm = setInterval(function () { var n = (i + 1) % imgs.length; if (imgs[n].complete && imgs[n].naturalWidth) show(n); }, 7000);
+    }
+    function stop() { clearInterval(tm); tm = null; }
+    start();
+    document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else start(); });
+    if (reduce) return;
+    var band = box.parentNode, tick = false;
+    window.addEventListener('scroll', function () {
+      if (tick) return; tick = true;
+      requestAnimationFrame(function () {
+        tick = false;
+        var y = window.scrollY || 0;
+        if (y < band.offsetHeight + 100) box.style.transform = 'translate3d(0,' + (y * 0.22).toFixed(1) + 'px,0)';
+      });
+    }, { passive: true });
+  })();
+
+  /* ---------- Photo lightbox ---------- */
+  (function lightbox() {
+    var dlg = document.getElementById('lb'); if (!dlg || !dlg.showModal) return;
+    var img = document.getElementById('lb-img'), cap = document.getElementById('lb-cap'), by = document.getElementById('lb-by'), num = document.getElementById('lb-n');
+    var btns = Array.prototype.slice.call(document.querySelectorAll('[data-lb]')), cur = 0, x0 = null;
+    function show(n) {
+      cur = (n + btns.length) % btns.length;
+      var b = btns[cur], im = b.querySelector('img');
+      img.style.animation = 'none'; img.src = im.currentSrc || im.src; img.alt = im.alt; void img.offsetWidth; img.style.animation = '';
+      cap.textContent = b.parentNode.querySelector('.ph-cap').textContent;
+      by.textContent = b.getAttribute('data-by') + ' · ' + b.getAttribute('data-lic') + ' · Wikimedia Commons'; by.href = b.getAttribute('data-src');
+      num.textContent = (cur + 1) + ' / ' + btns.length;
+    }
+    btns.forEach(function (b, n) { b.addEventListener('click', function () { show(n); dlg.showModal(); }); });
+    document.getElementById('lb-x').addEventListener('click', function () { dlg.close(); });
+    document.getElementById('lb-prev').addEventListener('click', function () { show(cur - 1); });
+    document.getElementById('lb-next').addEventListener('click', function () { show(cur + 1); });
+    dlg.addEventListener('click', function (e) { if (e.target === dlg || e.target.nodeName === 'FIGURE') dlg.close(); });
+    dlg.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight') { e.preventDefault(); show(cur + 1); }
+      else if (e.key === 'ArrowLeft') { e.preventDefault(); show(cur - 1); }
+    });
+    dlg.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+    dlg.addEventListener('touchend', function (e) {
+      if (x0 === null) return;
+      var dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) show(cur + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+  })();
+
+  /* ---------- Entrance on scroll and nav progress ---------- */
+  if (!reduce && 'IntersectionObserver' in window) {
+    var rv = new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { rv.unobserve(e.target); e.target.classList.add('rise'); } });
+    }, { rootMargin: '0px 0px 60px 0px' });
+    Array.prototype.forEach.call(document.querySelectorAll('.section-head, .section > .panel, .meet .panel, .free, .legs, .pager, .food .ph, .eats li, .table-wrap, .notes, .checklist li'), function (n) {
+      if (n.getBoundingClientRect().top > window.innerHeight + 60) {
+        if (n.matches('.food .ph')) n.style.animationDelay = (Array.prototype.indexOf.call(n.parentNode.children, n) % 3) * 80 + 'ms';
+        rv.observe(n);
+      }
+    });
+  }
+  (function () {
+    var bar = document.getElementById('progress'), t = false; if (!bar) return;
+    function upd() { t = false; var h = document.documentElement.scrollHeight - window.innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, (window.scrollY || 0) / h) : 0).toFixed(4) + ')'; }
+    window.addEventListener('scroll', function () { if (!t) { t = true; requestAnimationFrame(upd); } }, { passive: true });
+    window.addEventListener('resize', upd); upd();
+  })();
+
   document.querySelectorAll('[data-goto]').forEach(function (b) { b.addEventListener('click', function () { gotoResort(b.dataset.goto); }); });
 
   /* ---------- Elevation chart ---------- */
@@ -1363,5 +1666,23 @@ footer a { word-break: break-word; }
     pref = /zh-(cn|sg|my|hans)/.test(langs) ? 'cn' : 'tw';
   }
   if (pref === 'cn') setLang('cn', false);
+
+  /* ---------- Keep the viewer's place (day, resort, rental count) when a new version of the page is published ---------- */
+  (function () {
+    var hot = window.claude && window.claude.hot; if (!hot) return;
+    function state() {
+      var b = seg.querySelector('[aria-checked="true"]'), d = pagers['pg-days'], r = pagers['pg-resorts'];
+      return { day: d ? d.index() : 0, resort: r ? r.index() : 0, rent: b ? Number(b.dataset.n) : 0 };
+    }
+    try {
+      hot.snapshot(state);
+      hot.ready(function (d) {
+        if (!d) return;
+        if (d.day > 0 && pagers['pg-days']) pagers['pg-days'].go(d.day, { jump: true });
+        if (d.resort > 0 && pagers['pg-resorts']) pagers['pg-resorts'].go(d.resort, { jump: true });
+        if (d.rent > 0 && d.rent <= PEOPLE) setRent(d.rent);
+      });
+    } catch (e) {}
+  })();
 })();
 </script>
